@@ -1,0 +1,9 @@
+{
+  "name": "cost-control-kit",
+  "version": "1.0.0",
+  "description": "Cuts what an AI coding-agent session costs without cutting quality: measure first, then attack the meter that dominates.",
+  "keywords": [
+    "kit",
+    "cost-control"
+  ]
+}

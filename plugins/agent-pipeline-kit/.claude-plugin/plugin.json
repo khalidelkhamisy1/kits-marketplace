@@ -1,0 +1,9 @@
+{
+  "name": "agent-pipeline-kit",
+  "version": "1.0.0",
+  "description": "A writing pipeline for source-based work (reviews, reports, theses, legal or technical briefs): one strong model orchestrates, cheap agents gather and check evidence, one agent writes, and a human only reviews. Every sentence ends up traceable to a verbatim quote in a source file.",
+  "keywords": [
+    "kit",
+    "agent-pipeline"
+  ]
+}

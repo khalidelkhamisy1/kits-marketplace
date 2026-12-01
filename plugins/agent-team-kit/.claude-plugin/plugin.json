@@ -1,0 +1,9 @@
+{
+  "name": "agent-team-kit",
+  "version": "1.0.0",
+  "description": "A lead plus a few focused agents (research, write, cold review) that turn one request into a checked document, with file handoffs, capped loops and a rule for when not to use a team at all.",
+  "keywords": [
+    "kit",
+    "agent-team"
+  ]
+}

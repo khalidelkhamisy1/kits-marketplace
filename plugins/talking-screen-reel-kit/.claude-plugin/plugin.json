@@ -1,0 +1,9 @@
+{
+  "name": "talking-screen-reel-kit",
+  "version": "1.0.0",
+  "description": "Turns a video of a person talking + a screen recording into one vertical explainer reel (1080x1920): the take is only cut (voice untouched), the screen is read with OCR, and every sentence drives the motion on the exact screen region it names. Rendered with Remotion; reviewed on stills before delivery. Second mode: a film drawn entirely by code, on a seekable `renderAt(t)` renderer, reviewed on measured frames.",
+  "keywords": [
+    "kit",
+    "talking-screen-reel"
+  ]
+}

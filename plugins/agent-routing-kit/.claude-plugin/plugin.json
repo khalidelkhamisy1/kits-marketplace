@@ -1,0 +1,9 @@
+{
+  "name": "agent-routing-kit",
+  "version": "1.0.0",
+  "description": "Sends every task to the right specialist from your whole agent list, and makes skipping that step fail.",
+  "keywords": [
+    "kit",
+    "agent-routing"
+  ]
+}

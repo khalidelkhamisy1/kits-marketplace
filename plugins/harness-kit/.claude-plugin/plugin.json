@@ -1,0 +1,9 @@
+{
+  "name": "harness-kit",
+  "version": "1.0.0",
+  "description": "Builds a personal AI \"harness\" for your work: rules, step plan, memory, source ingestion, and automatic quality gates.",
+  "keywords": [
+    "kit",
+    "harness"
+  ]
+}
