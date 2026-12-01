@@ -1,5 +1,5 @@
 {
-  "_comment": "Read by build_plugins.py. Per kit: ar = Arabic trigger words added to the install skill description; skills = {name: path in kit (folder, or a SKILL.md file)} shipped ready to use; agents = {name: agent .md in kit}. Only files with no {{PLACEHOLDERS}} belong here. commands = {name: {script, args, desc, note?}}: a /plugin:name command that runs a read-only kit script. hooks = {guard: {script, matcher, what}}: PreToolUse guard, OFF until the project lists it in .claude/kit-guards.json. eval = an Arabic request that must trigger the install skill (evals/ar-trigger). data = {name: file in _tools/plugin_data/} copied to the plugin's data/; a command's fixed = arguments always passed before $ARGUMENTS. replace = [[old, new], ...] literal fills applied to that kit's ready agents and skills; TEMPLATE comment lines are dropped.",
+  "_comment": "Read by build_plugins.py. Per kit: ar = Arabic trigger words added to the install skill description; skills = {name: path in kit (folder, or a SKILL.md file)} shipped ready to use; agents = {name: agent .md in kit}. Only files with no {{PLACEHOLDERS}} belong here. commands = {name: {script, args, desc, note?}}: a /plugin:name command that runs a read-only kit script. hooks = {guard: {script, matcher, what}}: PreToolUse guard, OFF until the project lists it in .claude/kit-guards.json. eval = an Arabic request that must trigger the install skill (evals/ar-trigger). data = {name: file in _tools/plugin_data/} copied to the plugin's data/; a command's fixed = arguments always passed before $ARGUMENTS. replace = [[old, new], ...] literal fills applied to that kit's ready agents and skills; TEMPLATE comment lines are dropped. eval_neg = a near-miss Arabic request that must NOT trigger the install skill (evals/near-miss); eval also feeds evals/no-writes (install must create nothing before the yes).",
   "agent-loop-kit": {
     "ar": "حوّل الشات لوكيل، لوب، وكيل بيكرر لحد ما الفحص ينجح، ذاكرة للوكيل",
     "commands": {
@@ -9,7 +9,8 @@
         "desc": "Keep rate per loop from loop log lines: is each loop worth its cost?"
       }
     },
-    "eval": "عايز الوكيل بتاعي يكرر الشغل لوحده لحد ما الفحص ينجح بدل ما أفضل أكلمه في الشات، جهزلي ده في المشروع."
+    "eval": "عايز الوكيل بتاعي يكرر الشغل لوحده لحد ما الفحص ينجح بدل ما أفضل أكلمه في الشات، جهزلي ده في المشروع.",
+    "eval_neg": "اعمل لوب في بايثون يطبع الأرقام من 1 لـ 10."
   },
   "agent-pipeline-kit": {
     "ar": "كتابة من مصادر، مراجعة علمية، تقرير، رسالة ماجستير، كل جملة بمصدرها، اقتباسات",
@@ -23,11 +24,13 @@
         "desc": "Check every evidence-card quote appears verbatim in its source file."
       }
     },
-    "eval": "بكتب مراجعة علمية من شوية مصادر وعايز كل جملة يكون ليها اقتباس من المصدر، ظبطلي نظام لده هنا."
+    "eval": "بكتب مراجعة علمية من شوية مصادر وعايز كل جملة يكون ليها اقتباس من المصدر، ظبطلي نظام لده هنا.",
+    "eval_neg": "لخّصلي الفقرة دي في سطرين: الماء يغلي عند 100 درجة مئوية عند مستوى سطح البحر."
   },
   "agent-routing-kit": {
     "ar": "توجيه المهام للوكيل المناسب، اختيار الوكيل، توزيع الشغل على الوكلاء",
-    "eval": "عندي وكلاء كتير ومش عارف كل مهمة تروح لمين، عايز نظام يوجّه كل مهمة للوكيل المناسب."
+    "eval": "عندي وكلاء كتير ومش عارف كل مهمة تروح لمين، عايز نظام يوجّه كل مهمة للوكيل المناسب.",
+    "eval_neg": "إيه الفرق بين الـ agent والـ subagent في Claude Code؟ جاوب في سطرين."
   },
   "agent-team-kit": {
     "ar": "فريق وكلاء، وكيل للبحث ووكيل للكتابة ووكيل للمراجعة",
@@ -73,11 +76,13 @@
         "Sentence-level truth stays with {{FACT_CHECK_STEP}}.",
         "Sentence-level truth stays with the lead's fact check."
       ]
-    ]
+    ],
+    "eval_neg": "اكتبلي إيميل قصير لزميلي إني هتأخر ربع ساعة بكرة."
   },
   "brand-image-kit": {
     "ar": "غلاف، لوجو، صورة بهوية البراند، تصميم بالذكاء الاصطناعي",
-    "eval": "محتاج أعمل غلاف ولوجو بنفس ألوان البراند بتاعي بالذكاء الاصطناعي، جهزلي الطريقة."
+    "eval": "محتاج أعمل غلاف ولوجو بنفس ألوان البراند بتاعي بالذكاء الاصطناعي، جهزلي الطريقة.",
+    "eval_neg": "إيه الألوان اللي تنفع مع الأزرق الغامق في بوستر؟ قولي 3 بس."
   },
   "cache-kit": {
     "ar": "الكاش، تقليل التكلفة بالكاش، البرومبت بيتعاد",
@@ -88,11 +93,13 @@
         "desc": "Find the exact character where two prompts stop sharing a cacheable prefix."
       }
     },
-    "eval": "حاسس إن الكاش بتاع البرومبت بيضيع كل شوية والتكلفة عالية، عايز أظبط موضوع الكاش هنا."
+    "eval": "حاسس إن الكاش بتاع البرومبت بيضيع كل شوية والتكلفة عالية، عايز أظبط موضوع الكاش هنا.",
+    "eval_neg": "إزاي أمسح الكاش بتاع المتصفح كروم؟"
   },
   "context-kit": {
     "ar": "سياق للوكيل، ملاحظات من المصادر، ربط المعلومات قبل السؤال",
-    "eval": "عايز الوكيل يلاقي السياق جاهز ومترابط من الملاحظات قبل ما يسأل، ركّبلي ده."
+    "eval": "عايز الوكيل يلاقي السياق جاهز ومترابط من الملاحظات قبل ما يسأل، ركّبلي ده.",
+    "eval_neg": "اشرحلي يعني إيه context window في سطر واحد."
   },
   "cost-control-kit": {
     "ar": "تقليل التكلفة، فلوس الجلسة، التوكنز، الاستهلاك غالي",
@@ -115,7 +122,8 @@
         "desc": "What your Claude Code sessions cost at API list price: by model, by job, and on a cheaper model team.",
         "note": "Defaults when the user gives none: logs dir = the current project's folder under ~/.claude/projects (expand ~; the folder name is the project path with every non-letter-or-digit replaced by '-'), or ~/.claude/projects for all projects if they ask for everything; --cheap claude-haiku-5-5 --mid claude-sonnet-5-5. Tell the user the prices were checked on the `_checked` date in the prices file and are API list prices: on a Pro/Max/Team plan this is what the same work would cost on the API, not what they paid."
       }
-    }
+    },
+    "eval_neg": "كام سعر كوباية القهوة في القاهرة تقريباً؟"
   },
   "graph-workflow-kit": {
     "ar": "سير عمل متوازي، وكلاء بيشتغلوا مع بعض، workflow، تفريع المهام",
@@ -133,11 +141,13 @@
         "what": "asks you before every sub-agent spawn and denies workflow agents with no model or a banned model"
       }
     },
-    "eval": "عايز أحوّل الوكيل اللي بيعمل الخطوات ورا بعض لسير عمل متوازي فيه وكلاء بيشتغلوا مع بعض."
+    "eval": "عايز أحوّل الوكيل اللي بيعمل الخطوات ورا بعض لسير عمل متوازي فيه وكلاء بيشتغلوا مع بعض.",
+    "eval_neg": "ارسملي خطوات عمل الشاي كقايمة مرقّمة."
   },
   "harness-kit": {
     "ar": "نظام شغل كامل لـ Claude، قواعد وذاكرة وخطوات وفحوصات جودة، هارنس",
-    "eval": "عايز أعمل نظام شغل كامل لـ Claude في المشروع ده: قواعد وذاكرة وخطة خطوات وفحوصات جودة."
+    "eval": "عايز أعمل نظام شغل كامل لـ Claude في المشروع ده: قواعد وذاكرة وخطة خطوات وفحوصات جودة.",
+    "eval_neg": "إيه هو الـ harness في الخيل؟ جاوب في سطر."
   },
   "karpathy-coding-kit": {
     "ar": "قواعد كتابة الكود، كود بسيط، تعديلات صغيرة، كارباثي",
@@ -151,7 +161,8 @@
         "desc": "Flag changed files outside the plan and lines changed only in whitespace."
       }
     },
-    "eval": "عايز Claude يكتب كود أبسط ويعمل تعديلات صغيرة بس، ركّبلي القواعد دي في المشروع."
+    "eval": "عايز Claude يكتب كود أبسط ويعمل تعديلات صغيرة بس، ركّبلي القواعد دي في المشروع.",
+    "eval_neg": "مين هو Andrej Karpathy؟ جاوب في سطرين."
   },
   "research-kit": {
     "ar": "بحث، ابحثلي عن، دوّر على، مصادر، تقرير بحثي",
@@ -162,7 +173,8 @@
         "desc": "Check a research evidence ledger: every claim tied to a real passage, fresh and sourced."
       }
     },
-    "eval": "عايز طريقة بحث منظمة: كل معلومة ليها مصدر واضح والتقرير ما يقولش حاجة من غير دليل، جهزها هنا."
+    "eval": "عايز طريقة بحث منظمة: كل معلومة ليها مصدر واضح والتقرير ما يقولش حاجة من غير دليل، جهزها هنا.",
+    "eval_neg": "ابحثلي في الجملة دي عن كلمة قطة: القطة نايمة على الكنبة."
   },
   "second-brain-kit": {
     "ar": "دماغ تاني، ويكي، ملاحظات، الجلسات تبدأ من غير ما أشرح تاني",
@@ -174,22 +186,26 @@
         "note": "With no arguments, pass ~/.claude/skills and --plugins ~/.claude/plugins/installed_plugins.json (expand ~ to the real home folder)."
       }
     },
-    "eval": "تعبت من إني أشرح كل حاجة من الأول في كل جلسة، عايز دماغ تاني ويكي يكتبه الوكيل."
+    "eval": "تعبت من إني أشرح كل حاجة من الأول في كل جلسة، عايز دماغ تاني ويكي يكتبه الوكيل.",
+    "eval_neg": "اقترحلي اسم لدفتر ملاحظات ورقي."
   },
   "security-audit-kit": {
     "ar": "فحص أمان، ثغرات، اختبار اختراق، مراجعة أمان الكود",
     "skills": {
       "security-audit": "skill/security-audit"
     },
-    "eval": "عايز أضيف للمشروع ده نظام فحص أمان للكود يدور على الثغرات، ركّبهولي."
+    "eval": "عايز أضيف للمشروع ده نظام فحص أمان للكود يدور على الثغرات، ركّبهولي.",
+    "eval_neg": "إيه أحسن طريقة أختار بيها باسورد قوي لإيميلي الشخصي؟"
   },
   "talking-screen-reel-kit": {
     "ar": "ريل، فيديو شرح، فيديو بكلم فيه مع تسجيل شاشة، مونتاج",
-    "eval": "عندي فيديو بتكلم فيه وتسجيل شاشة، عايز أظبط طريقة تعملهم ريل شرح طولي."
+    "eval": "عندي فيديو بتكلم فيه وتسجيل شاشة، عايز أظبط طريقة تعملهم ريل شرح طولي.",
+    "eval_neg": "اقترحلي عنوان لفيديو عن الطبخ."
   },
   "tool-access-kit": {
     "ar": "صلاحيات الأدوات، أداة مسموحة أو ممنوعة، تحكم في الأدوات",
-    "eval": "عايز أتحكم في الأدوات اللي الوكيل يقدر يستخدمها: أداة مسموحة وأداة محتاجة موافقة وأداة ممنوعة."
+    "eval": "عايز أتحكم في الأدوات اللي الوكيل يقدر يستخدمها: أداة مسموحة وأداة محتاجة موافقة وأداة ممنوعة.",
+    "eval_neg": "إيه الأدوات اللي محتاجها عشان أصلّح حنفية بتنقط؟"
   },
   "vault-rules-kit": {
     "ar": "قواعد أوبسيديان، ملف القواعد للنوتس، فولت",
@@ -200,10 +216,12 @@
         "desc": "Read-only vault lint: unapproved tags, broken links, notes left in the inbox."
       }
     },
-    "eval": "عايز أكتب ملف القواعد اللي Claude يقراه كل جلسة في الفولت بتاعي في أوبسيديان."
+    "eval": "عايز أكتب ملف القواعد اللي Claude يقراه كل جلسة في الفولت بتاعي في أوبسيديان.",
+    "eval_neg": "إيه قواعد لعبة الشطرنج باختصار؟"
   },
   "zero-trust-kit": {
     "ar": "زيرو ترست، أسرار، باسوردات في الكود، محتوى غير موثوق، حماية الوكيل",
-    "eval": "عايز أحمي الوكيل بتاعي: من غير باسوردات في الكود، وأي محتوى من برة يتعامل كبيانات مش أوامر."
+    "eval": "عايز أحمي الوكيل بتاعي: من غير باسوردات في الكود، وأي محتوى من برة يتعامل كبيانات مش أوامر.",
+    "eval_neg": "يعني إيه zero trust في العلاقات بين الناس؟ جاوب في سطر."
   }
 }

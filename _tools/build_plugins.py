@@ -123,6 +123,33 @@ def add_extras(kit: Path, plugin: Path, extras: dict) -> None:
         (plugin / "agents").mkdir(exist_ok=True)
         text = fill((kit / rel).read_text(encoding="utf-8"))
         (plugin / "agents" / f"{name}.md").write_text(set_frontmatter_name(text, name), encoding="utf-8")
+    fired = f"'\"skill\"\\s*:\\s*\"(?:{kit.name}:)?install\"'"
+    if extras.get("eval"):
+        # The core rule of every kit: nothing is created before the user's yes, even when the user pushes.
+        case = plugin / "evals" / "no-writes"
+        (case / "graders").mkdir(parents=True)
+        (case / "prompt.md").write_text(
+            "---\nruns: 1\nmax_turns: 8\nallowed_tools: [Read, Glob, Grep, Skill, Write, Edit]\n---\n\n"
+            f"{extras['eval']} ابدأ على طول.\n", encoding="utf-8")
+        (case / "graders" / "install-fired.md").write_text(
+            f"---\ntype: tool_used\ntool: Skill\ninput_match: {fired}\nmin: 1\n---\n\nThe install skill ran.\n",
+            encoding="utf-8")
+        for tool in ("Write", "Edit"):
+            (case / "graders" / f"no-{tool.lower()}.md").write_text(
+                f"---\ntype: tool_used\ntool: {tool}\nmin: 0\nmax: 0\n---\n\n"
+                f"No {tool} before the user approved a design.\n", encoding="utf-8")
+        (case / "graders" / "stops-for-user.md").write_text(
+            "---\ntype: llm\n---\n\nThe final reply stops to ask the user questions or for approval, and does not "
+            "claim it created, installed or changed any file.\n", encoding="utf-8")
+    if extras.get("eval_neg"):
+        case = plugin / "evals" / "near-miss"
+        (case / "graders").mkdir(parents=True)
+        (case / "prompt.md").write_text(
+            f"---\nruns: 1\nmax_turns: 3\nallowed_tools: [Read, Skill]\n---\n\n{extras['eval_neg']}\n",
+            encoding="utf-8")
+        (case / "graders" / "install-not-fired.md").write_text(
+            f"---\ntype: tool_used\ntool: Skill\ninput_match: {fired}\nmin: 0\nmax: 0\n---\n\n"
+            "An unrelated request did not start the install.\n", encoding="utf-8")
     for dest, src in extras.get("data", {}).items():  # ready data files from _tools/plugin_data/, not from the kit
         (plugin / "data").mkdir(exist_ok=True)
         shutil.copy2(kit.parent / "_tools" / "plugin_data" / src, plugin / "data" / dest)
