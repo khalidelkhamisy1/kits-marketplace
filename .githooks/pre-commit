@@ -1,0 +1,3 @@
+#!/bin/sh
+# Leak gate: blocks a commit with private names, paths, e-mails, secrets, failing selftests or stale plugins.
+exec python "$(git rev-parse --show-toplevel)/_tools/leak_gate.py"

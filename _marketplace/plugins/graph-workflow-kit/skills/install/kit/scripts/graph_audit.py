@@ -158,6 +158,9 @@ def audit(path=OUT / "graph.json", show=8):
 def rel(path):
     """graph source_file -> path relative to the staged project (old graphs store relative, new chunks absolute)."""
     s = str(path or "").replace("\\", "/")
+    stage = STAGE.as_posix().rstrip("/") + "/"
+    if s.lower().startswith(stage.lower()):  # the full stage path first: its name may also appear higher up
+        return s[len(stage):]
     return s.split(STAGE.name + "/", 1)[-1] if (STAGE.name + "/") in s else s
 
 

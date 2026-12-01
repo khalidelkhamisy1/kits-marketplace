@@ -19,6 +19,9 @@ agents, `/plugin:command` checks, and guards that stay OFF until a project lists
 `.claude/kit-guards.json`.
 
 ## Change a kit
+0. Once per clone: `git config core.hooksPath .githooks`. Every commit then runs `_tools/leak_gate.py`, which
+   blocks private names, machine paths, e-mails, secrets, failing selftests and stale plugins. Keep your private
+   names in `_tools/agnostic-terms.txt` (one per line); git ignores that file, so it never leaves your machine.
 1. Edit the kit folder (or `_tools/plugin_extras.json`).
 2. `python _tools/build_plugins.py` (bump `VERSION` in it when users should get an update).
 3. Commit and push. Users run `/plugin marketplace update kits`.

@@ -1,0 +1,21 @@
+name: leak-gate
+# Same checks as the local pre-commit hook, on every push and pull request, in case a commit skipped the hook.
+# Private project names are not checked here: that list stays on each author's machine.
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Leak gate on every tracked file
+        run: python _tools/leak_gate.py --all
+      - name: Plugin builder selftest
+        run: python _tools/build_plugins.py --selftest
