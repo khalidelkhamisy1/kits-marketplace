@@ -6,3 +6,5 @@ node_modules/
 _marketplace/plugins/*/evals/results/
 # private: the project names the leak check hunts for
 _tools/agnostic-terms.txt
+# installer zips: build output, not source
+dist/
