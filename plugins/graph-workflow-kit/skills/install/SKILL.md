@@ -14,3 +14,5 @@ The whole kit is in the `kit/` folder next to this file (this skill's base direc
    project only the files Phase 3 names, to the places the interview chose.
 3. If the user wants the method only, without installing anything, read `kit/GRAPHS.md` and apply it.
 4. Talk to the user in their own language.
+
+Made and Developed by Dr. Refaat and Dr. Khaled.
