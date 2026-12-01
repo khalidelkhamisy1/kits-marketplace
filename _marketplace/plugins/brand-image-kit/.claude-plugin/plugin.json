@@ -1,6 +1,6 @@
 {
   "name": "brand-image-kit",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Makes on-brand covers and logos with an AI image generator that only generates pixels. The main AI session audits your old designs, writes one paste-ready prompt, and a script adds every word, the real logo and the brand colors, then checks and fixes the result. Output: a cover (badge | divider | title lockup) in two sizes and a square logo. Made and Developed by Dr. Refaat and Dr. Khaled.",
   "author": {
     "name": "Dr. Refaat and Dr. Khaled"

@@ -1,6 +1,6 @@
 {
   "name": "research-kit",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Turns \"look into this\" into a research workflow that shows its work: a brief before the first query, distinct search lanes, an evidence ledger tying every claim to an exact passage, checks for freshness, independence and conflicts, and a report that says only what the ledger supports and labels the rest. Made and Developed by Dr. Refaat and Dr. Khaled.",
   "author": {
     "name": "Dr. Refaat and Dr. Khaled"

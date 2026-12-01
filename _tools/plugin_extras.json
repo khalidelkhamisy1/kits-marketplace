@@ -1,5 +1,5 @@
 {
-  "_comment": "Read by build_plugins.py. Per kit: ar = Arabic trigger words added to the install skill description; skills = {name: path in kit (folder, or a SKILL.md file)} shipped ready to use; agents = {name: agent .md in kit}. Only files with no {{PLACEHOLDERS}} belong here. commands = {name: {script, args, desc, note?}}: a /plugin:name command that runs a read-only kit script. hooks = {guard: {script, matcher, what}}: PreToolUse guard, OFF until the project lists it in .claude/kit-guards.json. eval = an Arabic request that must trigger the install skill (evals/ar-trigger).",
+  "_comment": "Read by build_plugins.py. Per kit: ar = Arabic trigger words added to the install skill description; skills = {name: path in kit (folder, or a SKILL.md file)} shipped ready to use; agents = {name: agent .md in kit}. Only files with no {{PLACEHOLDERS}} belong here. commands = {name: {script, args, desc, note?}}: a /plugin:name command that runs a read-only kit script. hooks = {guard: {script, matcher, what}}: PreToolUse guard, OFF until the project lists it in .claude/kit-guards.json. eval = an Arabic request that must trigger the install skill (evals/ar-trigger). data = {name: file in _tools/plugin_data/} copied to the plugin's data/; a command's fixed = arguments always passed before $ARGUMENTS. replace = [[old, new], ...] literal fills applied to that kit's ready agents and skills; TEMPLATE comment lines are dropped.",
   "agent-loop-kit": {
     "ar": "حوّل الشات لوكيل، لوب، وكيل بيكرر لحد ما الفحص ينجح، ذاكرة للوكيل",
     "commands": {
@@ -38,7 +38,42 @@
         "desc": "Format check for a team job folder: brief, research, draft, review, final."
       }
     },
-    "eval": "عايز فريق صغير من الوكلاء: واحد يبحث وواحد يكتب وواحد يراجع، ركّبهولي في المشروع."
+    "eval": "عايز فريق صغير من الوكلاء: واحد يبحث وواحد يكتب وواحد يراجع، ركّبهولي في المشروع.",
+    "agents": {
+      "scout": "templates/agent-scout.md",
+      "maker": "templates/agent-maker.md",
+      "critic": "templates/agent-critic.md"
+    },
+    "replace": [
+      [
+        "{{MID_MODEL}}",
+        "sonnet"
+      ],
+      [
+        "{{CHEAP_MODEL}}",
+        "haiku"
+      ],
+      [
+        "Read {{LEARNINGS_DIR}}/critic.md.",
+        "Read `.claude/team-learnings/critic.md` if it exists."
+      ],
+      [
+        "Read {{LEARNINGS_DIR}}/scout.md.",
+        "Read `.claude/team-learnings/scout.md` if it exists."
+      ],
+      [
+        "Read {{LEARNINGS_DIR}}/maker.md, the brief, the research file and {{STYLE_RULES}}.",
+        "Read `.claude/team-learnings/maker.md` if it exists, the brief, the research file and any style rules the brief names."
+      ],
+      [
+        "the draft and {{STYLE_RULES}}.",
+        "the draft and any style rules the brief names."
+      ],
+      [
+        "Sentence-level truth stays with {{FACT_CHECK_STEP}}.",
+        "Sentence-level truth stays with the lead's fact check."
+      ]
+    ]
   },
   "brand-image-kit": {
     "ar": "غلاف، لوجو، صورة بهوية البراند، تصميم بالذكاء الاصطناعي",
@@ -68,7 +103,19 @@
         "what": "bare test commands (pytest, npm test, go test) return only their failure lines; the full log is kept"
       }
     },
-    "eval": "جلسات Claude بقت غالية أوي، عايز أقلل التكلفة من غير ما الجودة تقل."
+    "eval": "جلسات Claude بقت غالية أوي، عايز أقلل التكلفة من غير ما الجودة تقل.",
+    "data": {
+      "claude-prices.json": "claude-prices.json"
+    },
+    "commands": {
+      "session-cost": {
+        "script": "scripts/log_audit.py",
+        "fixed": "--prices \"${CLAUDE_PLUGIN_ROOT}/data/claude-prices.json\"",
+        "args": "[logs dir] [--cheap model] [--mid model] [--since YYYY-MM-DD]",
+        "desc": "What your Claude Code sessions cost at API list price: by model, by job, and on a cheaper model team.",
+        "note": "Defaults when the user gives none: logs dir = the current project's folder under ~/.claude/projects (expand ~; the folder name is the project path with every non-letter-or-digit replaced by '-'), or ~/.claude/projects for all projects if they ask for everything; --cheap claude-haiku-5-5 --mid claude-sonnet-5-5. Tell the user the prices were checked on the `_checked` date in the prices file and are API list prices: on a Pro/Max/Team plan this is what the same work would cost on the API, not what they paid."
+      }
+    }
   },
   "graph-workflow-kit": {
     "ar": "سير عمل متوازي، وكلاء بيشتغلوا مع بعض، workflow، تفريع المهام",

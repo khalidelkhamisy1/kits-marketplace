@@ -20,7 +20,7 @@ import tempfile
 from pathlib import Path
 
 MARKETPLACE = "kits"
-VERSION = "1.0.4"
+VERSION = "1.0.5"
 AUTHOR = "Dr. Refaat and Dr. Khaled"
 CREDIT = f"Made and Developed by {AUTHOR}"
 SKIP_NAMES = {"__pycache__", ".git", "node_modules", ".DS_Store"}
@@ -114,10 +114,18 @@ def add_extras(kit: Path, plugin: Path, extras: dict) -> None:
             shutil.copy2(src, dst / "SKILL.md")
         sm = dst / "SKILL.md"
         sm.write_text(set_frontmatter_name(sm.read_text(encoding="utf-8"), name), encoding="utf-8")
+    def fill(text: str) -> str:  # ready-to-use defaults for a template, and its TEMPLATE notes dropped
+        for old, new in extras.get("replace", []):
+            text = text.replace(old, new)
+        return "".join(l for l in text.splitlines(keepends=True) if not l.lstrip().startswith("<!-- TEMPLATE:"))
+
     for name, rel in extras.get("agents", {}).items():
         (plugin / "agents").mkdir(exist_ok=True)
-        text = (kit / rel).read_text(encoding="utf-8")
+        text = fill((kit / rel).read_text(encoding="utf-8"))
         (plugin / "agents" / f"{name}.md").write_text(set_frontmatter_name(text, name), encoding="utf-8")
+    for dest, src in extras.get("data", {}).items():  # ready data files from _tools/plugin_data/, not from the kit
+        (plugin / "data").mkdir(exist_ok=True)
+        shutil.copy2(kit.parent / "_tools" / "plugin_data" / src, plugin / "data" / dest)
     for name, cmd in extras.get("commands", {}).items():
         # A user-only skill, not commands/: ${CLAUDE_PLUGIN_ROOT} is documented as substituted in plugin skills.
         (plugin / "skills" / name).mkdir(parents=True)
@@ -133,7 +141,7 @@ disable-model-invocation: true
 Run this read-only check from {kit.name}, then tell the user what it found, in their language:
 
 ```
-{runner} "${{CLAUDE_PLUGIN_ROOT}}/skills/install/kit/{cmd['script']}" $ARGUMENTS
+{runner} "${{CLAUDE_PLUGIN_ROOT}}/skills/install/kit/{cmd['script']}" {cmd.get('fixed', '') + ' ' if cmd.get('fixed') else ''}$ARGUMENTS
 ```
 {note}
 - If an argument is missing, ask the user for it instead of guessing. Run `--help` or read the script's docstring
@@ -299,14 +307,19 @@ def selftest() -> None:
         (root / "notakit").mkdir()
         (kit / "templates").mkdir()
         (kit / "templates" / "SKILL.md").write_text("---\nname: Old\ndescription: d\n---\nbody\n", encoding="utf-8")
-        (kit / "templates" / "agent.md").write_text("---\nname: Big Agent\ndescription: d\n---\nx\n", encoding="utf-8")
+        (kit / "templates" / "agent.md").write_text("---\nname: Big Agent\ndescription: d\nmodel: {{M}}\n---\n"
+                                                    "<!-- TEMPLATE: fill M -->\nx\n", encoding="utf-8")
         (root / "_tools").mkdir()
         (root / "_tools" / "plugin_extras.json").write_text(json.dumps({"widget-kit": {
             "ar": "ويدجت", "skills": {"widget-rules": "templates/SKILL.md"},
             "agents": {"big-agent": "templates/agent.md"},
-            "commands": {"w-check": {"script": "scripts/w.py", "args": "<f>", "desc": "Check \"w\"."}},
+            "data": {"p.json": "p.json"}, "replace": [["{{M}}", "haiku"]],
+            "commands": {"w-check": {"script": "scripts/w.py", "args": "<f>", "desc": "Check \"w\".",
+                                     "fixed": "--prices \"${CLAUDE_PLUGIN_ROOT}/data/p.json\""}},
             "hooks": {"w-guard": {"script": "scripts/g.py", "matcher": "Bash", "what": "guards w"}}}},
             ensure_ascii=False), encoding="utf-8")
+        (root / "_tools" / "plugin_data").mkdir()
+        (root / "_tools" / "plugin_data" / "p.json").write_text("{}", encoding="utf-8")
         out = root / "_marketplace"
         assert build(root, out) == ["widget-kit"]
         assert build(root, out) == ["widget-kit"], "rebuild over own output must work"
@@ -319,13 +332,16 @@ def selftest() -> None:
         assert "Arabic requests too: ويدجت." in sm
         p = out / "plugins/widget-kit"
         assert "name: widget-rules\n" in (p / "skills/widget-rules/SKILL.md").read_text(encoding="utf-8")
-        assert "name: big-agent\n" in (p / "agents/big-agent.md").read_text(encoding="utf-8")
+        agent = (p / "agents/big-agent.md").read_text(encoding="utf-8")
+        assert "name: big-agent\n" in agent and "model: haiku\n" in agent and "TEMPLATE" not in agent, agent
         hj = json.loads((p / "hooks/hooks.json").read_text(encoding="utf-8"))["hooks"]["PreToolUse"][0]
         assert hj["matcher"] == "Bash" and "optin_hook.py\" w-guard " in hj["hooks"][0]["command"]
         assert (p / "hooks/optin_hook.py").exists() and '"w-guard": true' in sm
         cmd = (p / "skills/w-check/SKILL.md").read_text(encoding="utf-8")
         assert "disable-model-invocation: true" in cmd
-        assert 'python "${CLAUDE_PLUGIN_ROOT}/skills/install/kit/scripts/w.py" $ARGUMENTS' in cmd
+        assert ('python "${CLAUDE_PLUGIN_ROOT}/skills/install/kit/scripts/w.py" '
+                '--prices "${CLAUDE_PLUGIN_ROOT}/data/p.json" $ARGUMENTS') in cmd, cmd
+        assert (p / "data/p.json").exists()
         assert "description: \"Check 'w'.\"" in cmd
         foreign = Path(tmp) / "foreign"
         foreign.mkdir()

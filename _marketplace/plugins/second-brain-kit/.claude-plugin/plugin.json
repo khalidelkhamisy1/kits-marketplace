@@ -1,6 +1,6 @@
 {
   "name": "second-brain-kit",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "A markdown wiki that an AI agent writes and a no-model script checks, so sessions stop starting cold. Made and Developed by Dr. Refaat and Dr. Khaled.",
   "author": {
     "name": "Dr. Refaat and Dr. Khaled"
