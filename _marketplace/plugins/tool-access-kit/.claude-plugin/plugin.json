@@ -1,6 +1,6 @@
 {
   "name": "tool-access-kit",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Gives every tool an AI agent can reach a lane: free, approval or closed. Finds the routes your guard does not see, closes them, and keeps a trail of what was asked. Made and Developed by Dr. Refaat and Dr. Khaled.",
   "author": {
     "name": "Dr. Refaat and Dr. Khaled"

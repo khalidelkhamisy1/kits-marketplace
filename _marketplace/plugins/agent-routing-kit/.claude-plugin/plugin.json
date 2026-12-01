@@ -1,6 +1,6 @@
 {
   "name": "agent-routing-kit",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Sends every task to the right specialist from your whole agent list, and makes skipping that step fail. Made and Developed by Dr. Refaat and Dr. Khaled.",
   "author": {
     "name": "Dr. Refaat and Dr. Khaled"

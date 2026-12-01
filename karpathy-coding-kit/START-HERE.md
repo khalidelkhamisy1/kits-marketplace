@@ -22,7 +22,12 @@ You are installing four coding habits and one diff check into this project. Read
 - Which of the 11 rules the project already has (quote the line) -> skip; the rest -> install.
 - One pointer line for `{{RULES_FILE}}`; two review questions for `{{REVIEW_AGENT}}`
   ("does every changed line trace to the request?", "was anything added that was not asked?").
-- How `diff_scope.py --allow` gets its paths from `{{PLAN_SOURCE}}`.
+- How `diff_scope.py --allow` gets its paths from `{{PLAN_SOURCE}}`. If the plan names no files, the AI lists the
+  files it will change in one chat line before the first edit, and those are the `--allow` paths.
+- Run `git status --porcelain` now: if the project already has uncommitted work, the pointer line also says
+  "run `diff_scope.py --save-baseline` at the start of each task", or that old work is flagged on every run.
+- If the project keeps a second rules file or skills folder for another AI tool (e.g. `AGENTS.md`,
+  `.agents/skills`), offer the same line and skill there too.
 Stop. Build only after an explicit yes.
 
 ## Phase 3 - Build
@@ -31,5 +36,5 @@ Stop. Build only after an explicit yes.
 - Copy `scripts/diff_scope.py` to `{{SCRIPTS_DIR}}`; run `python {{SCRIPTS_DIR}}/diff_scope.py --selftest`, show output.
 
 ## Phase 4 - Prove (one real change)
-Make one small requested change, then `python {{SCRIPTS_DIR}}/diff_scope.py --allow <files from the plan>` and
-show the output. Report the result as measured.
+`python {{SCRIPTS_DIR}}/diff_scope.py --save-baseline`, make one small requested change, then
+`python {{SCRIPTS_DIR}}/diff_scope.py --allow <files from the plan>` and show the output. Report the result as measured.

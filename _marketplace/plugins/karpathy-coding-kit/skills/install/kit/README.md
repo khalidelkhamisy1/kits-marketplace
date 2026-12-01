@@ -14,4 +14,4 @@ that flags changed files outside the plan and lines changed only in formatting.
 | `START-HERE.md` | the AI: install protocol |
 | `CODING-RULES.md` | everyone: 11 rules in four groups, each with its why |
 | `templates/SKILL.md` | the rules as an always-available skill for the AI tool |
-| `scripts/diff_scope.py` | files outside the plan + format-only lines in the current diff |
+| `scripts/diff_scope.py` | files outside the plan + format-only lines in the current diff (`--save-baseline` ignores work that was already uncommitted) |

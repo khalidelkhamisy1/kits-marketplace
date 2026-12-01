@@ -1,11 +1,18 @@
 """Diff scope check (CODING-RULES 7-9): files changed outside the plan, and lines changed only in whitespace.
 
-Usage: python diff_scope.py --allow <path> [--allow <path> ...] [--repo DIR] [--base REF]
+Usage: python diff_scope.py --save-baseline [--repo DIR]      # at the start of a task
+       python diff_scope.py --allow <path> [--allow <path> ...] [--repo DIR] [--base REF]
        python diff_scope.py --selftest
 An --allow entry ending in / allows a whole folder. With no --allow, only the whitespace check runs.
+Baseline: files already changed when the task started (uncommitted work) are ignored while their content stays
+the same, so they are not reported as outside the plan on every run; touch one again and it is checked. The
+baseline lives inside the repo's .git folder, so it is never committed. No baseline: everything since --base.
 Exit 1 on a finding; any git or decode error prints a note and exits 0 (never blocks the session).
 """
 import argparse
+import hashlib
+import json
+import os
 import subprocess
 import sys
 
@@ -20,6 +27,35 @@ def changed_files(repo, base):
     out = git(repo, "diff", "--name-only", base)
     new = git(repo, "ls-files", "--others", "--exclude-standard", "--full-name")  # new files are not in git diff
     return [f for f in (out + new).split("\n") if f]
+
+
+def baseline_path(repo):
+    return os.path.join(git(repo, "rev-parse", "--absolute-git-dir").strip(), "diff_scope_baseline.json")
+
+
+def fingerprint(repo, f):
+    try:
+        with open(os.path.join(git(repo, "rev-parse", "--show-toplevel").strip(), f), "rb") as fh:
+            return hashlib.sha256(fh.read()).hexdigest()
+    except OSError:
+        return "missing"
+
+
+def save_baseline(repo, base):
+    files = changed_files(repo, base)
+    with open(baseline_path(repo), "w", encoding="utf-8") as fh:
+        json.dump({f: fingerprint(repo, f) for f in files}, fh, ensure_ascii=False)
+    print(f"baseline saved: {len(files)} file(s) already changed will be ignored until they change again")
+
+
+def untouched_since_baseline(repo, files):
+    """Files whose content is the same as when the baseline was saved (pre-existing work, not this task's)."""
+    try:
+        with open(baseline_path(repo), encoding="utf-8") as fh:
+            saved = json.load(fh)
+    except (OSError, ValueError):
+        return set()
+    return {f for f in files if f in saved and saved[f] == fingerprint(repo, f)}
 
 
 def norm(path):
@@ -59,15 +95,18 @@ def whitespace_only(diff):
     return hits
 
 
-def report(files, allow, diff):
+def report(files, allow, diff, ignored=frozenset()):
+    files = [f for f in files if f not in ignored]
     bad = outside(files, allow) if allow else []
-    ws = whitespace_only(diff)
+    ws = [(f, t) for f, t in whitespace_only(diff) if f not in ignored]
     for f in bad:
         print(f"OUTSIDE PLAN  {f}")
     for f, text in ws:
         print(f"FORMAT ONLY   {f}: {text[:70]}")
     if not bad and not ws:
         print(f"ok  {len(files)} changed file(s), all in scope, no format-only lines")
+    if ignored:
+        print(f"    ({len(ignored)} file(s) already changed before the baseline and untouched since: ignored)")
     return bool(bad or ws)
 
 
@@ -85,6 +124,33 @@ def selftest():
     assert whitespace_only("diff --git a/w b/w\n+++ b/w\n@@ -1 +1 @@\n-x = 1\r\n+x = 1") == [("w", "x = 1")]
     assert whitespace_only("diff --git a/a b/a\n+++ b/a b.py\t\n@@ -1 +1 @@\n-f(a,b)\n+f(a, b)") == [("a b.py", "f(a, b)")]
     assert whitespace_only("diff --git a/w b/w\n+++ b/w\n@@ -1 +1 @@\n-x = 1\n+    x = 1") == []        # wrapped in a block
+
+    import io
+    import contextlib
+    import tempfile
+    with tempfile.TemporaryDirectory() as repo:
+        git(repo, "init", "-q")
+        for name, text in (("a.py", "x = 1\n"), ("b.py", "y = 1\n")):
+            with open(os.path.join(repo, name), "w", encoding="utf-8") as fh:
+                fh.write(text)
+        git(repo, "add", "-A")
+        git(repo, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "init")
+        with open(os.path.join(repo, "b.py"), "a", encoding="utf-8") as fh:
+            fh.write("old_work = 1\n")                                           # uncommitted before the task
+        with open(os.path.join(repo, "notes.md"), "w", encoding="utf-8") as fh:
+            fh.write("draft\n")                                                  # untracked before the task
+        with contextlib.redirect_stdout(io.StringIO()):
+            save_baseline(repo, "HEAD")
+        with open(os.path.join(repo, "a.py"), "a", encoding="utf-8") as fh:
+            fh.write("task = 1\n")                                               # the task's own change
+        ignored = untouched_since_baseline(repo, changed_files(repo, "HEAD"))
+        assert ignored == {"b.py", "notes.md"}, ignored
+        with open(os.path.join(repo, "b.py"), "a", encoding="utf-8") as fh:
+            fh.write("more = 1\n")                                               # touched again: checked again
+        assert untouched_since_baseline(repo, changed_files(repo, "HEAD")) == {"notes.md"}
+        with contextlib.redirect_stdout(io.StringIO()):
+            assert report(["a.py", "b.py", "notes.md"], ["a.py"], "", {"notes.md"}) is True   # b.py outside
+            assert report(["a.py", "notes.md"], ["a.py"], "", {"notes.md"}) is False
     print("selftest ok")
 
 
@@ -93,16 +159,20 @@ def main():
     p.add_argument("--allow", action="append", default=[])
     p.add_argument("--repo", default=".")
     p.add_argument("--base", default="HEAD")
+    p.add_argument("--save-baseline", action="store_true")
     p.add_argument("--selftest", action="store_true")
     a = p.parse_args()
     if a.selftest:
         return selftest()
     try:
+        if a.save_baseline:
+            return save_baseline(a.repo, a.base)
         files, diff = changed_files(a.repo, a.base), git(a.repo, "diff", "-U0", a.base)
+        ignored = untouched_since_baseline(a.repo, files)
     except Exception as e:  # never block the session
         print(f"diff_scope: git not readable ({e}); skipped")
         return
-    sys.exit(1 if report(files, a.allow, diff) else 0)
+    sys.exit(1 if report(files, a.allow, diff, ignored) else 0)
 
 
 if __name__ == "__main__":
