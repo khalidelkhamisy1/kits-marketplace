@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+# eval runs: local reports, not source
+_marketplace/plugins/*/evals/results/
+# private: the project names the leak check hunts for
+_tools/agnostic-terms.txt

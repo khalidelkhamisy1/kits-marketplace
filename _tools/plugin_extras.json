@@ -1,0 +1,162 @@
+{
+  "_comment": "Read by build_plugins.py. Per kit: ar = Arabic trigger words added to the install skill description; skills = {name: path in kit (folder, or a SKILL.md file)} shipped ready to use; agents = {name: agent .md in kit}. Only files with no {{PLACEHOLDERS}} belong here. commands = {name: {script, args, desc, note?}}: a /plugin:name command that runs a read-only kit script. hooks = {guard: {script, matcher, what}}: PreToolUse guard, OFF until the project lists it in .claude/kit-guards.json. eval = an Arabic request that must trigger the install skill (evals/ar-trigger).",
+  "agent-loop-kit": {
+    "ar": "حوّل الشات لوكيل، لوب، وكيل بيكرر لحد ما الفحص ينجح، ذاكرة للوكيل",
+    "commands": {
+      "keep-rate": {
+        "script": "scripts/keep_rate.py",
+        "args": "<log dir or .md files> [--min 0.5]",
+        "desc": "Keep rate per loop from loop log lines: is each loop worth its cost?"
+      }
+    },
+    "eval": "عايز الوكيل بتاعي يكرر الشغل لوحده لحد ما الفحص ينجح بدل ما أفضل أكلمه في الشات، جهزلي ده في المشروع."
+  },
+  "agent-pipeline-kit": {
+    "ar": "كتابة من مصادر، مراجعة علمية، تقرير، رسالة ماجستير، كل جملة بمصدرها، اقتباسات",
+    "agents": {
+      "gate-checker": "agents/checker.md"
+    },
+    "commands": {
+      "verify-quotes": {
+        "script": "scripts/verify_quotes.py",
+        "args": "<cards.txt> <sources dir>",
+        "desc": "Check every evidence-card quote appears verbatim in its source file."
+      }
+    },
+    "eval": "بكتب مراجعة علمية من شوية مصادر وعايز كل جملة يكون ليها اقتباس من المصدر، ظبطلي نظام لده هنا."
+  },
+  "agent-routing-kit": {
+    "ar": "توجيه المهام للوكيل المناسب، اختيار الوكيل، توزيع الشغل على الوكلاء",
+    "eval": "عندي وكلاء كتير ومش عارف كل مهمة تروح لمين، عايز نظام يوجّه كل مهمة للوكيل المناسب."
+  },
+  "agent-team-kit": {
+    "ar": "فريق وكلاء، وكيل للبحث ووكيل للكتابة ووكيل للمراجعة",
+    "commands": {
+      "team-check": {
+        "script": "scripts/team_check.py",
+        "args": "<job folder>",
+        "desc": "Format check for a team job folder: brief, research, draft, review, final."
+      }
+    },
+    "eval": "عايز فريق صغير من الوكلاء: واحد يبحث وواحد يكتب وواحد يراجع، ركّبهولي في المشروع."
+  },
+  "brand-image-kit": {
+    "ar": "غلاف، لوجو، صورة بهوية البراند، تصميم بالذكاء الاصطناعي",
+    "eval": "محتاج أعمل غلاف ولوجو بنفس ألوان البراند بتاعي بالذكاء الاصطناعي، جهزلي الطريقة."
+  },
+  "cache-kit": {
+    "ar": "الكاش، تقليل التكلفة بالكاش، البرومبت بيتعاد",
+    "commands": {
+      "prefix-diff": {
+        "script": "scripts/prefix_diff.py",
+        "args": "<a.txt> <b.txt>",
+        "desc": "Find the exact character where two prompts stop sharing a cacheable prefix."
+      }
+    },
+    "eval": "حاسس إن الكاش بتاع البرومبت بيضيع كل شوية والتكلفة عالية، عايز أظبط موضوع الكاش هنا."
+  },
+  "context-kit": {
+    "ar": "سياق للوكيل، ملاحظات من المصادر، ربط المعلومات قبل السؤال",
+    "eval": "عايز الوكيل يلاقي السياق جاهز ومترابط من الملاحظات قبل ما يسأل، ركّبلي ده."
+  },
+  "cost-control-kit": {
+    "ar": "تقليل التكلفة، فلوس الجلسة، التوكنز، الاستهلاك غالي",
+    "hooks": {
+      "test-filter": {
+        "script": "scripts/filter_test_output.py",
+        "matcher": "Bash",
+        "what": "bare test commands (pytest, npm test, go test) return only their failure lines; the full log is kept"
+      }
+    },
+    "eval": "جلسات Claude بقت غالية أوي، عايز أقلل التكلفة من غير ما الجودة تقل."
+  },
+  "graph-workflow-kit": {
+    "ar": "سير عمل متوازي، وكلاء بيشتغلوا مع بعض، workflow، تفريع المهام",
+    "commands": {
+      "check-workflow": {
+        "script": "scripts/check_workflow.js",
+        "args": "<workflow.js> '<args json>'",
+        "desc": "Dry-run a workflow script against stub agents, without spending tokens."
+      }
+    },
+    "hooks": {
+      "workflow-guard": {
+        "script": "scripts/workflow_guard.py",
+        "matcher": "Agent|Task|Workflow",
+        "what": "asks you before every sub-agent spawn and denies workflow agents with no model or a banned model"
+      }
+    },
+    "eval": "عايز أحوّل الوكيل اللي بيعمل الخطوات ورا بعض لسير عمل متوازي فيه وكلاء بيشتغلوا مع بعض."
+  },
+  "harness-kit": {
+    "ar": "نظام شغل كامل لـ Claude، قواعد وذاكرة وخطوات وفحوصات جودة، هارنس",
+    "eval": "عايز أعمل نظام شغل كامل لـ Claude في المشروع ده: قواعد وذاكرة وخطة خطوات وفحوصات جودة."
+  },
+  "karpathy-coding-kit": {
+    "ar": "قواعد كتابة الكود، كود بسيط، تعديلات صغيرة، كارباثي",
+    "skills": {
+      "karpathy-guidelines": "templates/SKILL.md"
+    },
+    "commands": {
+      "diff-scope": {
+        "script": "scripts/diff_scope.py",
+        "args": "[--allow <path> ...]",
+        "desc": "Flag changed files outside the plan and lines changed only in whitespace."
+      }
+    },
+    "eval": "عايز Claude يكتب كود أبسط ويعمل تعديلات صغيرة بس، ركّبلي القواعد دي في المشروع."
+  },
+  "research-kit": {
+    "ar": "بحث، ابحثلي عن، دوّر على، مصادر، تقرير بحثي",
+    "commands": {
+      "ledger-check": {
+        "script": "scripts/ledger_check.py",
+        "args": "<LEDGER.md> [--report REPORT.md]",
+        "desc": "Check a research evidence ledger: every claim tied to a real passage, fresh and sourced."
+      }
+    },
+    "eval": "عايز طريقة بحث منظمة: كل معلومة ليها مصدر واضح والتقرير ما يقولش حاجة من غير دليل، جهزها هنا."
+  },
+  "second-brain-kit": {
+    "ar": "دماغ تاني، ويكي، ملاحظات، الجلسات تبدأ من غير ما أشرح تاني",
+    "commands": {
+      "skill-overlap": {
+        "script": "scripts/skill_overlap.py",
+        "args": "[SKILLS_DIR ...]",
+        "desc": "List skill pairs that claim the same job, so one can be merged into the other.",
+        "note": "With no arguments, pass ~/.claude/skills and --plugins ~/.claude/plugins/installed_plugins.json (expand ~ to the real home folder)."
+      }
+    },
+    "eval": "تعبت من إني أشرح كل حاجة من الأول في كل جلسة، عايز دماغ تاني ويكي يكتبه الوكيل."
+  },
+  "security-audit-kit": {
+    "ar": "فحص أمان، ثغرات، اختبار اختراق، مراجعة أمان الكود",
+    "skills": {
+      "security-audit": "skill/security-audit"
+    },
+    "eval": "عايز أضيف للمشروع ده نظام فحص أمان للكود يدور على الثغرات، ركّبهولي."
+  },
+  "talking-screen-reel-kit": {
+    "ar": "ريل، فيديو شرح، فيديو بكلم فيه مع تسجيل شاشة، مونتاج",
+    "eval": "عندي فيديو بتكلم فيه وتسجيل شاشة، عايز أظبط طريقة تعملهم ريل شرح طولي."
+  },
+  "tool-access-kit": {
+    "ar": "صلاحيات الأدوات، أداة مسموحة أو ممنوعة، تحكم في الأدوات",
+    "eval": "عايز أتحكم في الأدوات اللي الوكيل يقدر يستخدمها: أداة مسموحة وأداة محتاجة موافقة وأداة ممنوعة."
+  },
+  "vault-rules-kit": {
+    "ar": "قواعد أوبسيديان، ملف القواعد للنوتس، فولت",
+    "commands": {
+      "vault-lint": {
+        "script": "scripts/vault_lint.py",
+        "args": "<vault> [--inbox folder]",
+        "desc": "Read-only vault lint: unapproved tags, broken links, notes left in the inbox."
+      }
+    },
+    "eval": "عايز أكتب ملف القواعد اللي Claude يقراه كل جلسة في الفولت بتاعي في أوبسيديان."
+  },
+  "zero-trust-kit": {
+    "ar": "زيرو ترست، أسرار، باسوردات في الكود، محتوى غير موثوق، حماية الوكيل",
+    "eval": "عايز أحمي الوكيل بتاعي: من غير باسوردات في الكود، وأي محتوى من برة يتعامل كبيانات مش أوامر."
+  }
+}

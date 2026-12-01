@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Agent|Task|Workflow",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 15,
+            "command": "python \"${CLAUDE_PLUGIN_ROOT}/hooks/optin_hook.py\" workflow-guard \"${CLAUDE_PLUGIN_ROOT}/skills/install/kit/scripts/workflow_guard.py\""
+          }
+        ]
+      }
+    ]
+  }
+}
