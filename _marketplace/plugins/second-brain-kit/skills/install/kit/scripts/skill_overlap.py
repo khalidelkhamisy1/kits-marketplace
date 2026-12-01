@@ -91,7 +91,7 @@ def selftest():
     mk("broken", "broken", "x")
     os.remove(os.path.join(d, "broken", "SKILL.md"))           # folder without SKILL.md is skipped
     found = rivals(collect([d]))
-    tag = f"[{os.path.basename(os.path.dirname(os.path.dirname(d)))}] "
+    tag = f"[{os.path.basename(os.path.dirname(os.path.dirname(os.path.abspath(d)))) or d}] "  # same rule as collect()
     assert [(a, b) for _, a, b, _ in found] == [(tag + "acme-ingest", tag + "ingest")], found
     assert found[0][3] == "same name" and same_name("pack:brainstorming", "brainstorming")
     assert not same_name("ingest", "digest")
