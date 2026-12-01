@@ -1,6 +1,6 @@
 {
   "name": "agent-loop-kit",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Moves an AI tool from chat to agent: one-job system prompts, memory the agent writes to disk, and loops that stop only when a real check passes or a cap is hit, with a keep-rate count that says whether a loop is worth its cost. Made and Developed by Dr. Refaat and Dr. Khaled.",
   "author": {
     "name": "Dr. Refaat and Dr. Khaled"
