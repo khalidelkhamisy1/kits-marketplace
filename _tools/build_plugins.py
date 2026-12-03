@@ -20,7 +20,7 @@ import tempfile
 from pathlib import Path
 
 MARKETPLACE = "kits"
-VERSION = "1.0.6"
+VERSION = "1.0.7"
 AUTHOR = "Dr. Refaat and Dr. Khaled"
 CREDIT = f"Made and Developed by {AUTHOR}"
 SKIP_NAMES = {"__pycache__", ".git", "node_modules", ".DS_Store"}
@@ -189,7 +189,7 @@ Run this read-only check from {kit.name}, then tell the user what it found, in t
         (case / "graders").mkdir(parents=True)
         # Shell tools cannot run in evals on every OS, so the case checks the command the skill hands Claude.
         (case / "prompt.md").write_text(
-            "---\nruns: 1\nmax_turns: 3\nallowed_tools: [Read, Skill]\nappend_system_prompt: \"Test mode: no shell "
+            "---\nruns: 1\nmax_turns: 4\nallowed_tools: [Read, Skill]\nappend_system_prompt: \"Test mode: no shell "
             "is available. Do not run anything; print the exact command line you would run, in one code block.\"\n"
             f"---\n\n/{kit.name}:{name} --help\n", encoding="utf-8")
         script = re.escape(Path(cmd["script"]).name)

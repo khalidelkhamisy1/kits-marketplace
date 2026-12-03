@@ -1,6 +1,6 @@
 ---
 name: install
-description: "Installs the Research Kit into the current project by running its interview-design-build-prove protocol. Turns 'look into this' into a research workflow that shows its work: a brief before the first query, distinct search lanes, an evidence ledger tying every claim to an exact passage, checks for freshness, independence and conflicts, and a report that says only what the ledger supports and labels the rest. Use when the user asks to install, set up, add or apply research-kit or the Research Kit method. Arabic requests too: بحث، ابحثلي عن، دوّر على، مصادر، تقرير بحثي."
+description: "Installs the Research Kit into the current project by running its interview-design-build-prove protocol. Turns 'look into this' into a research workflow that shows its work: a brief before the first query, distinct search lanes, an evidence ledger tying every claim to an exact passage, checks for freshness, independence and conflicts, and a report that says only what the ledger supports and labels the rest. Use when the user asks to install, set up, add or apply research-kit or the Research Kit method. Arabic requests too: بحث، ابحثلي عن، مصادر، تقرير بحثي، أبحاث علمية PDF، اقرا الأبحاث دي، RAG، اقتباسات من الأبحاث."
 ---
 
 # Research Kit: install

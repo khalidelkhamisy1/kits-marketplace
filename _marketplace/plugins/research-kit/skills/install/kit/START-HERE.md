@@ -24,6 +24,10 @@ You are installing a source-grounded research workflow into this project. Read `
 6. **Storage:** where briefs and ledgers live (one folder per task id) -> `{{LEDGER_DIR}}`; how raw sources are kept.
 7. **Output:** what the report looks like (memo, table, note in the knowledge base) -> `{{OUTPUT_FORMAT}}`
 8. **Traps:** past research failures the user has seen -> first rows of `templates/evals.md`.
+9. **Papers (if the work uses a local library):** originals folder -> `{{PAPERS_DIR}}`; text folder ->
+   `{{PAPERS_MD_DIR}}`; OCR languages -> `{{OCR_LANG}}` (Tesseract installed? which language files: `tesseract
+   --list-langs`). Name the installs and ask before any: `pip install pymupdf "markitdown[docx,pptx,xlsx]"`
+   (in a virtual environment if the project uses one), Tesseract and its language files for scanned papers.
 
 ## Phase 2 - Design (in chat, compact)
 - The six stages mapped to this project: who does each (main session, which agent), which existing script checks it.
@@ -40,11 +44,16 @@ Stop. Build only after an explicit yes.
 - Add the operator prompt (`templates/research-prompt.md`) and lane prompts (`templates/lane-prompt.md`) where the
   project keeps prompts; one rules-file line points to them.
 - Put the trap set (`templates/evals.md`) where the project keeps evals; one real task per trap.
+- Papers: copy `scripts/paper_ingest.py` and `scripts/paper_search.py`; run both `--selftest`s (the ingest one shows
+  whether OCR works here); run `paper_ingest.py "{{PAPERS_DIR}}" "{{PAPERS_MD_DIR}}"` on the real library and show
+  its summary (pages, paragraphs, OCR pages, pages that NEED OCR). Add `{{PAPERS_MD_DIR}}` to `.gitignore` if the
+  papers are private.
 
 ## Phase 4 - Pilot (one real STANDARD question)
 Run the six stages for real, announcing each spawn. Show the user:
 1. The brief, and the one question asked (or the stated assumptions).
-2. `ledger_check.py` output on the ledger and the report (target: no `[fix]`).
+2. `ledger_check.py --root .` output on the ledger and the report (target: no `[fix]`); with papers, at least one
+   claim supported by an anchored passage from `paper_search.py`.
 3. The report table: claim -> status -> passage -> source, with the unverified and contested claims listed.
 4. Usage: rounds, lanes, sources fetched, sub-agent tokens.
 Report failures as they happened. Hand over a one-screen guide: how to start a task, which level to pick,

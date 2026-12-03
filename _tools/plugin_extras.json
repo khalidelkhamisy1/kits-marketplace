@@ -165,12 +165,24 @@
     "eval_neg": "مين هو Andrej Karpathy؟ جاوب في سطرين."
   },
   "research-kit": {
-    "ar": "بحث، ابحثلي عن، دوّر على، مصادر، تقرير بحثي",
+    "ar": "بحث، ابحثلي عن، مصادر، تقرير بحثي، أبحاث علمية PDF، اقرا الأبحاث دي، RAG، اقتباسات من الأبحاث",
     "commands": {
       "ledger-check": {
         "script": "scripts/ledger_check.py",
         "args": "<LEDGER.md> [--report REPORT.md]",
         "desc": "Check a research evidence ledger: every claim tied to a real passage, fresh and sourced."
+      },
+      "paper-ingest": {
+        "script": "scripts/paper_ingest.py",
+        "args": "<papers folder> <text folder> [--force]",
+        "desc": "Turn papers (PDF, Word, PowerPoint, Excel, HTML, EPUB) into page-anchored text; scanned pages go through local OCR.",
+        "note": "Needs PyMuPDF and MarkItDown (and Tesseract for scanned pages): if the script reports a missing library, name the install and ask before running it. For Arabic papers set OCR_LANG=eng+ara and TESSDATA_PREFIX to the folder with ara.traineddata. Show the summary: pages, paragraphs, OCR pages, pages that NEED OCR."
+      },
+      "paper-search": {
+        "script": "scripts/paper_search.py",
+        "args": "<text folder> \"question words\" [--top 8]",
+        "desc": "Find the passages that answer a question across all ingested papers, each with its page citation.",
+        "note": "Run two or three phrasings with the words a paper would use (it ranks by keywords). Answer only from the passages returned, cite each as file#^p<page>-<n>, and mark any passage flagged OCR as needing a check against the page image."
       }
     },
     "eval": "عايز طريقة بحث منظمة: كل معلومة ليها مصدر واضح والتقرير ما يقولش حاجة من غير دليل، جهزها هنا.",

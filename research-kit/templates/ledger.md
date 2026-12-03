@@ -16,7 +16,9 @@
 | C1 | In test Y, setup Z, item X scored 82 on task A | supported | stable | 2026-01-12 | |
 
 ## Evidence
-<!-- one row per claim-source pair; passage copied exactly; not_established = what the passage does NOT show. -->
+<!-- one row per claim-source pair; passage copied exactly; not_established = what the passage does NOT show.
+     A local paper: source url_or_path = its converted .md; passage = ^p<page>-<n> "exact text" (from paper_search.py),
+     checked against that paragraph by ledger_check.py. -->
 | claim | source | passage | not_established |
 |---|---|---|---|
 | C1 | S1 | "Item X scored 82 on task A under setup Z." | performance outside setup Z |

@@ -9,7 +9,8 @@ conflicts, and a report that says only what the ledger supports and labels the r
    check) and `graph-workflow-kit` (parallel lanes, skeptics, targeted loops).
 3. Open your AI tool in the project and say: `Read research-kit/START-HERE.md and follow it.`
 4. It interviews you, shows a design, and builds nothing until you approve.
-5. Needs Python 3.9+ and, for current facts, a search or fetch tool in your AI tool. Nothing is installed.
+5. Needs Python 3.9+ and, for current facts, a search or fetch tool. Papers also need PyMuPDF and MarkItDown (and
+   Tesseract for scanned pages); the installer asks before installing anything.
 
 | File | For |
 |---|---|
@@ -20,4 +21,6 @@ conflicts, and a report that says only what the ledger supports and labels the r
 | `templates/lane-prompt.md` | prompts for primary / independent / counterevidence lanes |
 | `templates/research-prompt.md` | the operator prompt (project instructions or system prompt) |
 | `templates/evals.md` | seven traps and six scoring dimensions |
-| `scripts/ledger_check.py` | the ledger gate: support, sources, freshness, independence, report tags |
+| `scripts/ledger_check.py` | the ledger gate: support, sources, freshness, independence, report tags, quotes in local papers |
+| `scripts/paper_ingest.py` | papers (PDF, Office, HTML, EPUB) -> anchored text; local OCR for scanned pages |
+| `scripts/paper_search.py` | ranked passages with page citations across all ingested papers (BM25, stdlib) |

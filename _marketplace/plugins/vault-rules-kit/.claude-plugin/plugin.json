@@ -1,6 +1,6 @@
 {
   "name": "vault-rules-kit",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "Writes the rules file an AI reads every session in a markdown notes vault: who you are, where notes go, how they are written, what must never happen, how answers look, and what matters this week. Then it tests the file before trusting it. Made and Developed by Dr. Refaat and Dr. Khaled.",
   "author": {
     "name": "Dr. Refaat and Dr. Khaled"

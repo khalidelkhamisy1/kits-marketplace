@@ -1,6 +1,6 @@
 """Evidence-ledger gate for research-kit (templates/ledger.md format).
 
-Usage:  python ledger_check.py LEDGER.md [--report REPORT.md] [--today YYYY-MM-DD]
+Usage:  python ledger_check.py LEDGER.md [--report REPORT.md] [--today YYYY-MM-DD] [--root DIR]
         python ledger_check.py --selftest
 Findings print numbered; [fix] = must change before reporting, [note] = say it in the report. Exit 1 on any [fix].
 Checks:
@@ -9,6 +9,8 @@ Checks:
   - a claim past its fact_type freshness window must be marked stale (a recheck updates `checked`)
   - a claim whose sources all share one origin is single-sourced (note)
   - a contested claim names at least one source
+  - a passage from a local file (a paper converted by paper_ingest.py, cited as path#^p<page>-<n>) is found in
+    that file word for word (whitespace and anchors ignored); paths resolve from --root (default: the cwd)
   - report (optional): every [C<n>] tag exists in the ledger; a tag on a non-supported claim sits on a line that says its status
 Stdlib only.
 """
@@ -54,7 +56,27 @@ def date(s):
         return None
 
 
-def check(ledger_text, report_text=None, today=None):
+def local_passage_problem(url, passage, root):
+    """None if the url is not a local file or the passage is in it; else what is wrong."""
+    if not url or re.match(r"^[a-z][a-z0-9+.-]*://", url, re.I):
+        return None
+    rel = url.split("#", 1)[0]
+    f = Path(rel) if Path(rel).is_absolute() else Path(root) / rel
+    if not f.is_file():
+        return f"source file {rel} not found"
+    raw = f.read_text(encoding="utf-8", errors="replace")
+    loc = re.match(r"\^p(\d+-\d+)\s+(.*)$", passage.strip(), re.S)   # '^p5-2 "text"': text must be in that paragraph
+    want = " ".join((loc.group(2) if loc else passage).strip().strip('"“”').split())
+    if loc:
+        line = next((l for l in raw.splitlines() if re.search(rf"\s\^p{loc.group(1)}\s*$", l)), None)
+        if line is None:
+            return f"anchor ^p{loc.group(1)} not in {rel}"
+        return None if want and want in " ".join(line.split()) else f"passage not at ^p{loc.group(1)} in {rel}"
+    body = re.sub(r"\s\^p\d+-\d+(?=\s|$)", " ", raw)
+    return None if want and want in " ".join(body.split()) else f"passage not found in {rel}"
+
+
+def check(ledger_text, report_text=None, today=None, root="."):
     today = today or datetime.date.today()
     t = tables(ledger_text)
     sources = {r.get("id", ""): r for r in t.get("sources", [])}
@@ -86,6 +108,10 @@ def check(ledger_text, report_text=None, today=None):
         if sid not in sources:
             fix(f"claim {cid}: evidence cites unknown source {sid}")
         by_claim.setdefault(cid, []).append(e)
+        if sid in sources and e.get("passage"):
+            problem = local_passage_problem(sources[sid].get("url_or_path", ""), e["passage"], root)
+            if problem:
+                fix(f"claim {cid}, source {sid}: {problem} (copy the passage exactly from paper_search.py)")
 
     for cid, c in claims.items():
         st = c.get("status", "").lower()
@@ -158,6 +184,24 @@ def selftest():
     }
     b2 = check(good, "X costs 5 [C2].", today)
     checks["report must label non-supported"] = any("[C2] is unverified" in m for _, m in b2)
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        Path(d, "paper.md").write_text("---\nsource: in/paper.pdf\n---\nWidgets join two parts\n"
+                                       "with a hinge. ^p3-2\n", encoding="utf-8")
+        local = good.replace("| S2 | https://b.org/x", "| S2 | paper.md#^p3-2")
+        ok = check(local.replace('"X got 82"', '"Widgets join two parts with a hinge."'), None, today, d)
+        bad_q = check(local.replace('"X got 82"', '"Widgets weld two parts."'), None, today, d)
+        gone = check(local.replace("paper.md#", "missing.md#"), None, today, d)
+    checks["local passage found across a line break"] = not any("paper.md" in m for _, m in ok)
+    checks["invented local passage caught"] = any("passage not found in paper.md" in m for _, m in bad_q)
+    checks["missing local file caught"] = any("missing.md not found" in m for _, m in gone)
+    with tempfile.TemporaryDirectory() as d:
+        Path(d, "paper.md").write_text("A first line. ^p1-1\nWidgets join two parts with a hinge. ^p3-2\n", "utf-8")
+        local = good.replace("| S2 | https://b.org/x", "| S2 | paper.md")
+        at = lambda p: check(local.replace('"X got 82"', p), None, today, d)
+        checks["anchored passage in its paragraph"] = not any("paper.md" in m for _, m in at('^p3-2 "Widgets join two parts"'))
+        checks["anchored passage in the wrong paragraph"] = any("not at ^p1-1" in m for _, m in at('^p1-1 "Widgets join"'))
+        checks["unknown anchor"] = any("anchor ^p9-9 not in" in m for _, m in at('^p9-9 "Widgets"'))
     for k, ok in checks.items():
         print(("PASS " if ok else "FAIL ") + k)
     return 0 if all(checks.values()) else 1
@@ -172,7 +216,7 @@ def main(argv):
     opt = lambda k: argv[argv.index(k) + 1] if k in argv else None
     report = Path(opt("--report")).read_text(encoding="utf-8") if opt("--report") else None
     today = date(opt("--today")) if opt("--today") else None
-    found = check(Path(argv[0]).read_text(encoding="utf-8"), report, today)
+    found = check(Path(argv[0]).read_text(encoding="utf-8"), report, today, opt("--root") or ".")
     for i, (lvl, m) in enumerate(found, 1):
         print(f"{i}. ledger: [{lvl}] {m}")
     print(f"{len(found)} findings")

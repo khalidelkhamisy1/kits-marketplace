@@ -1,6 +1,6 @@
 {
   "name": "security-audit-kit",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "Defensive security review of a codebase by an AI agent: guidance for focused questions, a full six-phase audit when asked. Wraps the open-source `security-audit` skill (MIT). Plugs into `harness-kit`, `zero-trust-kit`, `cost-control-kit`. Made and Developed by Dr. Refaat and Dr. Khaled.",
   "author": {
     "name": "Dr. Refaat and Dr. Khaled"
