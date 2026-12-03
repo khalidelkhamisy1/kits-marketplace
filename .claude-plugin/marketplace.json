@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Every kit in this folder as an installable Claude Code plugin",
-    "version": "1.0.5"
+    "version": "1.0.6"
   },
   "plugins": [
     {
       "name": "agent-loop-kit",
       "source": "./_marketplace/plugins/agent-loop-kit",
       "description": "Moves an AI tool from chat to agent: one-job system prompts, memory the agent writes to disk, and loops that stop only when a real check passes or a cap is hit, with a keep-rate count that says whether a loop is worth its cost. Made and Developed by Dr. Refaat and Dr. Khaled.",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "author": {
         "name": "Dr. Refaat and Dr. Khaled"
       }
@@ -21,7 +21,7 @@
       "name": "agent-pipeline-kit",
       "source": "./_marketplace/plugins/agent-pipeline-kit",
       "description": "A writing pipeline for source-based work (reviews, reports, theses, legal or technical briefs): one strong model orchestrates, cheap agents gather and check evidence, one agent writes, and a human only reviews. Every sentence ends up traceable to a verbatim quote in a source file. Made and Developed by Dr. Refaat and Dr. Khaled.",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "author": {
         "name": "Dr. Refaat and Dr. Khaled"
       }
@@ -30,7 +30,7 @@
       "name": "agent-routing-kit",
       "source": "./_marketplace/plugins/agent-routing-kit",
       "description": "Sends every task to the right specialist from your whole agent list, and makes skipping that step fail. Made and Developed by Dr. Refaat and Dr. Khaled.",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "author": {
         "name": "Dr. Refaat and Dr. Khaled"
       }
@@ -39,7 +39,7 @@
       "name": "agent-team-kit",
       "source": "./_marketplace/plugins/agent-team-kit",
       "description": "A lead plus a few focused agents (research, write, cold review) that turn one request into a checked document, with file handoffs, capped loops and a rule for when not to use a team at all. Made and Developed by Dr. Refaat and Dr. Khaled.",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "author": {
         "name": "Dr. Refaat and Dr. Khaled"
       }
@@ -48,7 +48,7 @@
       "name": "brand-image-kit",
       "source": "./_marketplace/plugins/brand-image-kit",
       "description": "Makes on-brand covers and logos with an AI image generator that only generates pixels. The main AI session audits your old designs, writes one paste-ready prompt, and a script adds every word, the real logo and the brand colors, then checks and fixes the result. Output: a cover (badge | divider | title lockup) in two sizes and a square logo. Made and Developed by Dr. Refaat and Dr. Khaled.",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "author": {
         "name": "Dr. Refaat and Dr. Khaled"
       }
@@ -57,7 +57,7 @@
       "name": "cache-kit",
       "source": "./_marketplace/plugins/cache-kit",
       "description": "Keeps an AI agent's prompt cache warm: what each cache layer stores, what silently breaks it, and how to find the exact character where two prompts stop sharing a prefix. Made and Developed by Dr. Refaat and Dr. Khaled.",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "author": {
         "name": "Dr. Refaat and Dr. Khaled"
       }
@@ -66,7 +66,7 @@
       "name": "context-kit",
       "source": "./_marketplace/plugins/context-kit",
       "description": "Gives an AI agent context that is joined before it asks: derived notes over raw sources, and observations, read-only notes about patterns that no single record states, found by graph structure and worded from evidence. Made and Developed by Dr. Refaat and Dr. Khaled.",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "author": {
         "name": "Dr. Refaat and Dr. Khaled"
       }
@@ -75,7 +75,7 @@
       "name": "cost-control-kit",
       "source": "./_marketplace/plugins/cost-control-kit",
       "description": "Cuts what an AI coding-agent session costs without cutting quality: measure first, then attack the meter that dominates. Made and Developed by Dr. Refaat and Dr. Khaled.",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "author": {
         "name": "Dr. Refaat and Dr. Khaled"
       }
@@ -84,7 +84,7 @@
       "name": "graph-workflow-kit",
       "source": "./_marketplace/plugins/graph-workflow-kit",
       "description": "Turns a straight-line agent (\"do A, then B, then C\") into a graph: independent jobs fan out on a cheap model, plain code merges them for free, skeptics verify before anything reaches you, and one strong model judges. Built on Claude Code dynamic workflows (the `Workflow` tool, `.claude/workflows/`). Made and Developed by Dr. Refaat and Dr. Khaled.",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "author": {
         "name": "Dr. Refaat and Dr. Khaled"
       }
@@ -93,7 +93,7 @@
       "name": "harness-kit",
       "source": "./_marketplace/plugins/harness-kit",
       "description": "Builds a personal AI \"harness\" for your work: rules, step plan, memory, source ingestion, and automatic quality gates. Made and Developed by Dr. Refaat and Dr. Khaled.",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "author": {
         "name": "Dr. Refaat and Dr. Khaled"
       }
@@ -102,7 +102,7 @@
       "name": "karpathy-coding-kit",
       "source": "./_marketplace/plugins/karpathy-coding-kit",
       "description": "Four habits for AI coding tools (think first, simplest code, surgical changes, a check per goal), plus a script that flags changed files outside the plan and lines changed only in formatting. Made and Developed by Dr. Refaat and Dr. Khaled.",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "author": {
         "name": "Dr. Refaat and Dr. Khaled"
       }
@@ -111,7 +111,7 @@
       "name": "research-kit",
       "source": "./_marketplace/plugins/research-kit",
       "description": "Turns \"look into this\" into a research workflow that shows its work: a brief before the first query, distinct search lanes, an evidence ledger tying every claim to an exact passage, checks for freshness, independence and conflicts, and a report that says only what the ledger supports and labels the rest. Made and Developed by Dr. Refaat and Dr. Khaled.",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "author": {
         "name": "Dr. Refaat and Dr. Khaled"
       }
@@ -119,8 +119,8 @@
     {
       "name": "second-brain-kit",
       "source": "./_marketplace/plugins/second-brain-kit",
-      "description": "A markdown wiki that an AI agent writes and a no-model script checks, so sessions stop starting cold. Made and Developed by Dr. Refaat and Dr. Khaled.",
-      "version": "1.0.5",
+      "description": "A wiki that an AI agent writes and a no-model script checks, so sessions stop starting cold. Pages live in Notion (default when connected) or a markdown folder. Made and Developed by Dr. Refaat and Dr. Khaled.",
+      "version": "1.0.6",
       "author": {
         "name": "Dr. Refaat and Dr. Khaled"
       }
@@ -129,7 +129,16 @@
       "name": "security-audit-kit",
       "source": "./_marketplace/plugins/security-audit-kit",
       "description": "Defensive security review of a codebase by an AI agent: guidance for focused questions, a full six-phase audit when asked. Wraps the open-source `security-audit` skill (MIT). Plugs into `harness-kit`, `zero-trust-kit`, `cost-control-kit`. Made and Developed by Dr. Refaat and Dr. Khaled.",
-      "version": "1.0.5",
+      "version": "1.0.6",
+      "author": {
+        "name": "Dr. Refaat and Dr. Khaled"
+      }
+    },
+    {
+      "name": "starter-kit",
+      "source": "./_marketplace/plugins/starter-kit",
+      "description": "Sets a project up with the kits it needs in one conversation: one interview, one design you approve, then each kit's own install in the right order (harness first, then safety, cost, knowledge, code, agents, work). Made and Developed by Dr. Refaat and Dr. Khaled.",
+      "version": "1.0.6",
       "author": {
         "name": "Dr. Refaat and Dr. Khaled"
       }
@@ -138,7 +147,7 @@
       "name": "talking-screen-reel-kit",
       "source": "./_marketplace/plugins/talking-screen-reel-kit",
       "description": "Turns a video of a person talking + a screen recording into one vertical explainer reel (1080x1920): the take is only cut (voice untouched), the screen is read with OCR, and every sentence drives the motion on the exact screen region it names. Rendered with Remotion; reviewed on stills before delivery. Second mode: a film drawn entirely by code, on a seekable `renderAt(t)` renderer, reviewed on measured frames. Made and Developed by Dr. Refaat and Dr. Khaled.",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "author": {
         "name": "Dr. Refaat and Dr. Khaled"
       }
@@ -147,7 +156,7 @@
       "name": "tool-access-kit",
       "source": "./_marketplace/plugins/tool-access-kit",
       "description": "Gives every tool an AI agent can reach a lane: free, approval or closed. Finds the routes your guard does not see, closes them, and keeps a trail of what was asked. Made and Developed by Dr. Refaat and Dr. Khaled.",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "author": {
         "name": "Dr. Refaat and Dr. Khaled"
       }
@@ -156,7 +165,7 @@
       "name": "vault-rules-kit",
       "source": "./_marketplace/plugins/vault-rules-kit",
       "description": "Writes the rules file an AI reads every session in a markdown notes vault: who you are, where notes go, how they are written, what must never happen, how answers look, and what matters this week. Then it tests the file before trusting it. Made and Developed by Dr. Refaat and Dr. Khaled.",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "author": {
         "name": "Dr. Refaat and Dr. Khaled"
       }
@@ -165,7 +174,7 @@
       "name": "zero-trust-kit",
       "source": "./_marketplace/plugins/zero-trust-kit",
       "description": "Zero Trust for an AI-agent harness: no static secrets, untrusted content as data, a read-then-send taint, memory and tool-server baselines, drift on the first line of each session. Plugs into `harness-kit` and `tool-access-kit`. Made and Developed by Dr. Refaat and Dr. Khaled.",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "author": {
         "name": "Dr. Refaat and Dr. Khaled"
       }

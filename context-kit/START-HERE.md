@@ -14,7 +14,10 @@ You are giving this project's agent precomputed context and observations. Read `
 1. **Records:** which files are raw records of what happened (logs, decisions, meeting notes, status
    updates)? -> `{{EPISODE_GLOBS}}`. Which of them hold one event per line? -> `{{LINE_EPISODE_GLOBS}}`.
 2. **Links:** how do records name things: `[[wikilinks]]`, ids, paths? (`observe.py` reads `[[links]]`; other
-   forms need its `LINK` pattern changed.)
+   forms need its `LINK` pattern changed.) Records kept in Notion: `second-brain-kit`'s `notion_snapshot.py`
+   copies them into a local folder with @-mentions as `[[links]]`; point `{{EPISODE_GLOBS}}` at that folder (for
+   example `.wiki/notion-snapshot/Meeting/*.md`) and run the snapshot just before `observe.py`. Observations stay
+   local files; the agent copies one into Notion only when the user asks.
 3. **Output:** the folder for generated observations -> `{{OBS_DIR}}`; the tags its notes may carry -> `{{OBS_TAGS}}`.
 4. **Routine:** where it runs (end-of-day script, scheduled job, by hand) -> `{{RUN_HOOK}}`; where its summary
    lines get written (the main session, from evidence only).

@@ -1,6 +1,6 @@
 {
   "name": "context-kit",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Gives an AI agent context that is joined before it asks: derived notes over raw sources, and observations, read-only notes about patterns that no single record states, found by graph structure and worded from evidence. Made and Developed by Dr. Refaat and Dr. Khaled.",
   "author": {
     "name": "Dr. Refaat and Dr. Khaled"

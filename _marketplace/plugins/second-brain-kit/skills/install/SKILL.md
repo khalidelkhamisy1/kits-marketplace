@@ -1,6 +1,6 @@
 ---
 name: install
-description: "Installs the Second Brain Kit into the current project by running its interview-design-build-prove protocol. A markdown wiki that an AI agent writes and a no-model script checks, so sessions stop starting cold. Use when the user asks to install, set up, add or apply second-brain-kit or the Second Brain Kit method. Arabic requests too: دماغ تاني، ويكي، ملاحظات، الجلسات تبدأ من غير ما أشرح تاني."
+description: "Installs the Second Brain Kit into the current project by running its interview-design-build-prove protocol. A wiki that an AI agent writes and a no-model script checks, so sessions stop starting cold. Pages live in Notion (default when connected) or a markdown folder. Use when the user asks to install, set up, add or apply second-brain-kit or the Second Brain Kit method. Arabic requests too: دماغ تاني، second brain، ويكي، ملاحظات في نوشن Notion أو فولدر، الجلسات تبدأ من غير ما أشرح تاني."
 ---
 
 # Second Brain Kit: install

@@ -1,12 +1,13 @@
 # Second Brain - the method
 
-A folder of plain markdown that an AI agent reads, writes and maintains, so each session starts where the last
-one stopped. The model compiles knowledge once into linked pages; it does not rediscover it on every question.
+A wiki that an AI agent reads, writes and maintains, so each session starts where the last one stopped. The pages
+live in a Notion database (Notion mode) or a folder of plain markdown (markdown mode); sources are local files in
+both. The model compiles knowledge once into linked pages; it does not rediscover it on every question.
 Checking is done by code, not by the model that wrote the pages.
 
 ## Three layers
 - `{{RAW_DIR}}` - sources. The agent reads, never edits.
-- `{{WIKI_DIR}}` - pages the agent writes and maintains.
+- `{{WIKI_DIR}}` or the Notion Wiki database - pages the agent writes and maintains.
 - `{{RULES_FILE}}` - conventions and workflows, always loaded.
 
 ## Three operations
@@ -19,9 +20,11 @@ Checking is done by code, not by the model that wrote the pages.
 ## Rules
 1. **One file, one topic; the name says what is inside** (`supplier-terms.md`, never `note-12.md`), lowercase with hyphens.
    *Why:* the index and links are the only map; a vague name is a page nobody finds.
-2. **Every page carries `title`, `sources`, `updated`.**
+2. **Every page carries `title`, `sources`, `updated`** (frontmatter in markdown; Name, Sources, Updated
+   properties in Notion).
    *Why:* a page without its sources cannot be re-checked when a source changes.
-3. **Every hard claim ships with a quote line: `> "exact text" - {{RAW_DIR}}/<file>`.**
+3. **Every hard claim ships with a quote line: `> "exact text" - {{RAW_DIR}}/<file>`** (a quote block with the
+   same text in Notion).
    *Why:* a script can then prove the words exist in the source. A plausible false sentence passes a model's
    review; it fails a substring check.
 4. **The checker has no model inside.** Frontmatter, sources exist, links resolve, quotes in source, no TODO,
@@ -62,6 +65,14 @@ Checking is done by code, not by the model that wrote the pages.
 18. **Scheduled work reports; it does not apply.** A night lint writes a report with proposed fixes; a person
     applies them. *Why:* an unattended run that edits pages has no reviewer at the moment it goes wrong.
 
+## Notion mode, honestly
+- The checker reads Notion through its API, so it needs an integration token the user creates and shares with
+  the Wiki database. Without it nothing scripted checks the pages; the agent must say so, not imply a pass.
+- The post-edit hook fires on the Notion connector's page tools, not on file edits; a page edited by hand in
+  Notion is checked only at the next lint.
+- Git no longer shows what an ingest changed in the pages (rule 10): Notion's page history does, and the
+  manifest still records which source fed which pages.
+
 ## Where it breaks (say these out loud before installing)
 - **Dead zone:** below roughly 50-100 sources a wiki behaves like good search; setup is paid, little gained.
 - **A bad source spreads:** one wrong source has already touched many pages. The hash manifest, quote check and
@@ -76,4 +87,6 @@ Checking is done by code, not by the model that wrote the pages.
 - `harness-kit` (hooks, gates, session brief): add these checks to the existing gate, never a second hook chain.
 - `agent-pipeline-kit` (quote verification, anchored copies): if the project already verifies quotes against
   anchored source copies, keep that and add only the stale-page and orphan checks.
-- `vault-rules-kit` (frontmatter, links, tags): its link check replaces rule 4's link part.
+- `vault-rules-kit` (markdown mode: frontmatter, links, tags): its link check replaces rule 4's link part. In
+  Notion mode its job (where notes go, how they are written, what must never happen) is the rules block in
+  `templates/notion-rules-block.md`; do not install both.
