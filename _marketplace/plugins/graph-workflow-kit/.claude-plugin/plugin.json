@@ -1,6 +1,6 @@
 {
   "name": "graph-workflow-kit",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Turns a straight-line agent (\"do A, then B, then C\") into a graph: independent jobs fan out on a cheap model, plain code merges them for free, skeptics verify before anything reaches you, and one strong model judges. Built on Claude Code dynamic workflows (the `Workflow` tool, `.claude/workflows/`). Made and Developed by Dr. Refaat and Dr. Khaled.",
   "author": {
     "name": "Dr. Refaat and Dr. Khaled"

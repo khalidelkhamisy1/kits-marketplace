@@ -1,6 +1,6 @@
 {
   "name": "agent-team-kit",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "A lead plus a few focused agents (research, write, cold review) that turn one request into a checked document, with file handoffs, capped loops and a rule for when not to use a team at all. Made and Developed by Dr. Refaat and Dr. Khaled.",
   "author": {
     "name": "Dr. Refaat and Dr. Khaled"

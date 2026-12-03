@@ -1,0 +1,18 @@
+{
+  "name": "second-brain-kit",
+  "version": "1.0.8",
+  "description": "A wiki that an AI agent writes and a no-model script checks, so sessions stop starting cold. Pages live in Notion (default when connected) or a markdown folder. Made and Developed by Dr. Refaat and Dr. Khaled.",
+  "author": {
+    "name": "Dr. Refaat and Dr. Khaled"
+  },
+  "keywords": [
+    "kit",
+    "second-brain"
+  ],
+  "interface": {
+    "displayName": "Second Brain Kit",
+    "shortDescription": "A wiki that an AI agent writes and a no-model script checks, so sessions stop starting cold. Pages live in Notion...",
+    "developerName": "Dr. Refaat and Dr. Khaled",
+    "category": "Productivity"
+  }
+}

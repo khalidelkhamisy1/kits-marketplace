@@ -1,6 +1,6 @@
 {
   "name": "cost-control-kit",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Cuts what an AI coding-agent session costs without cutting quality: measure first, then attack the meter that dominates. Made and Developed by Dr. Refaat and Dr. Khaled.",
   "author": {
     "name": "Dr. Refaat and Dr. Khaled"

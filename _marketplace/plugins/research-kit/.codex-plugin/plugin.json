@@ -1,0 +1,18 @@
+{
+  "name": "research-kit",
+  "version": "1.0.8",
+  "description": "Turns \"look into this\" into a research workflow that shows its work: a brief before the first query, distinct search lanes, an evidence ledger tying every claim to an exact passage, checks for freshness, independence and conflicts, and a report that says only what the ledger supports and labels the rest. Made and Developed by Dr. Refaat and Dr. Khaled.",
+  "author": {
+    "name": "Dr. Refaat and Dr. Khaled"
+  },
+  "keywords": [
+    "kit",
+    "research"
+  ],
+  "interface": {
+    "displayName": "Research Kit",
+    "shortDescription": "Turns \"look into this\" into a research workflow that shows its work: a brief before the first query, distinct search...",
+    "developerName": "Dr. Refaat and Dr. Khaled",
+    "category": "Productivity"
+  }
+}

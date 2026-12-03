@@ -1,0 +1,18 @@
+{
+  "name": "agent-routing-kit",
+  "version": "1.0.8",
+  "description": "Sends every task to the right specialist from your whole agent list, and makes skipping that step fail. Made and Developed by Dr. Refaat and Dr. Khaled.",
+  "author": {
+    "name": "Dr. Refaat and Dr. Khaled"
+  },
+  "keywords": [
+    "kit",
+    "agent-routing"
+  ],
+  "interface": {
+    "displayName": "Agent Routing Kit",
+    "shortDescription": "Sends every task to the right specialist from your whole agent list, and makes skipping that step fail.",
+    "developerName": "Dr. Refaat and Dr. Khaled",
+    "category": "Productivity"
+  }
+}

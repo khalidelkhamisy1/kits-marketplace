@@ -20,7 +20,7 @@ import tempfile
 from pathlib import Path
 
 MARKETPLACE = "kits"
-VERSION = "1.0.7"
+VERSION = "1.0.8"
 AUTHOR = "Dr. Refaat and Dr. Khaled"
 CREDIT = f"Made and Developed by {AUTHOR}"
 SKIP_NAMES = {"__pycache__", ".git", "node_modules", ".DS_Store"}
@@ -170,6 +170,9 @@ Run this read-only check from {kit.name}, then tell the user what it found, in t
 ```
 {runner} "${{CLAUDE_PLUGIN_ROOT}}/skills/install/kit/{cmd['script']}" {cmd.get('fixed', '') + ' ' if cmd.get('fixed') else ''}$ARGUMENTS
 ```
+If `${{CLAUDE_PLUGIN_ROOT}}` above is still written as a variable (some AI tools do not fill it in), the plugin root
+is two folders up from this SKILL.md file: the script is `../install/kit/{cmd['script']}` next to this skill's
+folder{", and the data file is `../../data/`" if cmd.get('fixed', '').find('/data/') >= 0 else ""}. Use that absolute path instead.
 {note}
 - If an argument is missing, ask the user for it instead of guessing. Run `--help` or read the script's docstring
   if the usage is unclear.
@@ -252,6 +255,11 @@ def build(kits_root: Path, out: Path) -> list[str]:
                     "keywords": ["kit", kit.name.removesuffix("-kit")]}
         (plugin / ".claude-plugin").mkdir(parents=True)
         (plugin / ".claude-plugin" / "plugin.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+        # Codex reads .claude-plugin too; this adds the name and category its plugin list shows.
+        codex = dict(manifest, interface={"displayName": title, "shortDescription": clip(summary, 120),
+                                          "developerName": AUTHOR, "category": "Productivity"})
+        (plugin / ".codex-plugin").mkdir()
+        (plugin / ".codex-plugin" / "plugin.json").write_text(json.dumps(codex, indent=2), encoding="utf-8")
         entries.append({"name": kit.name, "source": f"./{rel}/plugins/{kit.name}",
                         "description": manifest["description"], "version": VERSION,
                         "author": {"name": AUTHOR}})
@@ -366,6 +374,9 @@ def selftest() -> None:
         assert (p / "hooks/optin_hook.py").exists() and '"w-guard": true' in sm
         cmd = (p / "skills/w-check/SKILL.md").read_text(encoding="utf-8")
         assert "disable-model-invocation: true" in cmd
+        assert "../install/kit/scripts/w.py" in cmd and "../../data/" in cmd, cmd
+        cx = json.loads((p / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
+        assert cx["name"] == "widget-kit" and cx["interface"]["displayName"] == "Widget Kit"
         assert ('python "${CLAUDE_PLUGIN_ROOT}/skills/install/kit/scripts/w.py" '
                 '--prices "${CLAUDE_PLUGIN_ROOT}/data/p.json" $ARGUMENTS') in cmd, cmd
         assert (p / "data/p.json").exists()

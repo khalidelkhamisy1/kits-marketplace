@@ -31,7 +31,7 @@ def pack(root: Path, out_dir: Path) -> Path:
     out = out_dir / f"kits-plugins-{version}.zip"
     top = f"kits-plugins-{version}"
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
-        for name in ("install.bat", "uninstall.bat", "install.ps1"):
+        for name in ("install.bat", "uninstall.bat", "install-codex.bat", "uninstall-codex.bat", "install.ps1"):
             z.write(inst / name, f"{top}/{name}")
         z.writestr(f"{top}/README.txt", "﻿" + readme.replace("\r\n", "\n").replace("\n", "\r\n"))
         z.writestr(f"{top}/marketplace/.claude-plugin/marketplace.json", json.dumps(packed, indent=2))
@@ -49,7 +49,7 @@ def selftest() -> None:
         root = Path(tmp)
         inst = root / "_tools" / "installer"
         inst.mkdir(parents=True)
-        for name in ("install.bat", "uninstall.bat", "install.ps1"):
+        for name in ("install.bat", "uninstall.bat", "install-codex.bat", "uninstall-codex.bat", "install.ps1"):
             (inst / name).write_text("x", encoding="utf-8")
         (inst / "README.txt").write_text("v{{VERSION}}\n{{PLUGINS}}\n", encoding="utf-8")
         (root / ".claude-plugin").mkdir()
@@ -66,7 +66,7 @@ def selftest() -> None:
         with zipfile.ZipFile(out) as z:
             files = set(z.namelist())
             top = "kits-plugins-9.9.9/"
-            assert top + "install.bat" in files and top + "marketplace/plugins/widget-kit/skills/install/SKILL.md" in files
+            assert top + "install.bat" in files and top + "install-codex.bat" in files and top + "marketplace/plugins/widget-kit/skills/install/SKILL.md" in files
             assert not any("/evals/" in f for f in files), files
             m = json.loads(z.read(top + "marketplace/.claude-plugin/marketplace.json"))
             assert m["plugins"][0]["source"] == "./plugins/widget-kit"
