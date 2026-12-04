@@ -1,6 +1,6 @@
 {
   "name": "cache-kit",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "Keeps an AI agent's prompt cache warm: what each cache layer stores, what silently breaks it, and how to find the exact character where two prompts stop sharing a prefix. Made and Developed by Dr. Refaat and Dr. Khaled.",
   "author": {
     "name": "Dr. Refaat and Dr. Khaled"

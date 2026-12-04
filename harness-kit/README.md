@@ -13,6 +13,7 @@ Afterwards you may delete `harness-kit/`; the harness lives in your project.
 | File | For |
 |---|---|
 | `START-HERE.md` | the AI: install protocol |
-| `PRINCIPLES.md` | everyone: 22 rules (map, memory, gates, retry cap, layers, lanes, failure triage, pruning, live computed outputs) |
-| `templates/*_template.py` | gate, hook, ingest, session brief, evals, edit-loop warning |
+| `PRINCIPLES.md` | everyone: 26 rules (map, memory, gates, retry cap, layers and fix order, lanes, failure triage, pruning, live computed outputs, rule rungs, save before compaction, no green no automation, safe side effects) |
+| `templates/layer-diagnosis.md` | the four layers, symptom -> layer -> first move, fix order |
+| `templates/*_template.py` | gate, hook, ingest, session brief, evals, edit-loop warning, pre-compaction save, rule ladder audit |
 | `templates/steps-file.md`, `verifier.md`, `permission-lanes.md`, `harness-checklist.md` | step contract, reject-first verifier, lanes by reversibility, audit + prune |

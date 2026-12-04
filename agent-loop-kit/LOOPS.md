@@ -27,6 +27,11 @@
 6. **Build a loop only when all four hold:** it repeats regularly; the result can be graded without a human; it
    runs from goal to result with no human step in the middle; "done" is a fact, not a feeling.
    *Why:* miss one and the loop costs more than doing the task by hand.
+6a. **Write the loop as a spec, not a prompt** (`templates/loop-spec.md`): trigger, goal (a checkable condition),
+   actions (the only tools it may reach), verify, memory, cap, human gate. Each block has a sign that it is wrong:
+   prompts still pasted by hand (trigger), "done" while the check fails (goal), cannot reach the system it must
+   change (actions), spirals or stops too soon (verify), re-reads files and redoes old edits (memory).
+   *Why:* the loop writes the prompt on every pass; a vague block cannot be fixed by better wording, only by the spec.
 7. **The check must be able to fail:** a test that passes or not, a score against a threshold, a rubric with hard
    criteria, a gate script (`{{CHECK_COMMAND}}`).
    *Why:* without a real check the loop produces drafts and calls them done.
@@ -40,7 +45,8 @@
    only the output (`graph-workflow-kit` skeptic panel).
    *Why:* the reasoning that made a mistake is the reasoning checking for it; a writer grading itself is lenient.
 9. **Two exits, always:** the check passes, or the cap is hit (`{{MAX_TRIES}}` tries) -> stop and report what failed.
-   Same findings twice -> stop early.
+   Same findings twice -> stop early. No progress (the check's count of failures unchanged for 2 passes, or the same
+   edit made again) -> stop early.
    *Why:* a loop that cannot solve the problem keeps spending until something stops it.
 10. **Keep a record of what already ran** (attempt, what failed, what changed) and fix the weakest gap first, one
     per pass, locally. Each round back gets a feedback packet, not a verdict: EXPECTED, SAW, WHERE (file:line),

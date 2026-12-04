@@ -36,6 +36,13 @@ answer time, and the memory recalls every fact while missing the shape the facts
    source's access rules (a reader who cannot open the source cannot read it through the layer) and screens
    tool results for injected instructions.
    *Why:* access checks bolted on per integration drift apart; one layer is one place to get them right.
+9. **Build each call's package with four levers:** selection (every block earns its tokens: only the matching
+   lines, only the tools this task needs), order (constraints pinned to the top, documents before the user
+   message), budget (room reserved for content that arrives at run time; size the window to the task, not to the
+   model's maximum), stable prefix (rules and tool definitions first and unchanged, so the cache holds; `cache-kit`).
+   The user message can stay one plain line; the package carries the work.
+   *Why:* a better prompt cannot add a file that was never loaded, and thirty exposed tools or a window
+   five times larger than needed cost more and choose worse.
 
 **Will not do:** invent a pattern the records do not support. Few links in the records = few observations;
 that is a signal to write better-linked records, not to loosen the grouping.

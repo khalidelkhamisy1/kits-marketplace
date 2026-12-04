@@ -1,23 +1,60 @@
 {
-  "//": "TEMPLATE: delete this key, then merge into .claude/settings.json (project). Exit 2 from a PostToolUse hook feeds stderr back to Claude. SessionStart stdout JSON (additionalContext) is injected into Claude's context at session start. Keep 'ask' only if the user chose per-agent approval (RULE 1); remove Workflow if the tool has none.",
+  "//": "TEMPLATE: delete this key, then merge into .claude/settings.json (project). Exit 2 from a PostToolUse hook feeds stderr back to Claude. SessionStart stdout JSON (additionalContext) is injected into Claude's context at session start. Keep 'ask' only if the user chose per-agent approval (RULE 1); remove Workflow if the tool has none. PreCompact runs right before compaction (manual or auto) and cannot block it; deny rules use gitignore-style paths, '/x' = relative to the project root.",
   "permissions": {
-    "ask": ["Agent", "Workflow"]
+    "ask": [
+      "Agent",
+      "Workflow"
+    ],
+    "deny": [
+      "Edit(/{{CLOSED_PATH}}/**)",
+      "Write(/{{CLOSED_PATH}}/**)"
+    ]
   },
   "hooks": {
     "SessionStart": [
       {
-        "hooks": [{ "type": "command", "command": "python \"$CLAUDE_PROJECT_DIR/harness/session_start.py\"", "timeout": 60, "statusMessage": "Session brief" }]
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/harness/session_start.py\"",
+            "timeout": 60,
+            "statusMessage": "Session brief"
+          }
+        ]
       }
     ],
     "PostToolUse": [
       {
         "matcher": "Write|Edit|MultiEdit",
-        "hooks": [{ "type": "command", "command": "python \"$CLAUDE_PROJECT_DIR/harness/hook.py\"", "timeout": 60 }]
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/harness/hook.py\"",
+            "timeout": 60
+          }
+        ]
       }
     ],
     "UserPromptSubmit": [
       {
-        "hooks": [{ "type": "command", "command": "python \"$CLAUDE_PROJECT_DIR/harness/hook.py\"", "timeout": 60 }]
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/harness/hook.py\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/harness/precompact_save.py\"",
+            "timeout": 30
+          }
+        ]
       }
     ]
   }

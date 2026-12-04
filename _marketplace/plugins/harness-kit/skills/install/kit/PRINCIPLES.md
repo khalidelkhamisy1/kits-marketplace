@@ -46,7 +46,10 @@ checks, memory. When an AI keeps failing, fix the harness, not the adjectives in
     *Why:* a claim can be correct in each note and still wrong between notes; no per-file check sees that.
 17. **Find the broken layer first.** Wrong job = prompt. Fluent but wrong or stale = context. Says done without proof,
     acts unsafely, forgets between sessions = harness. Repeats itself = loop. Agents collide or duplicate work = graph.
-    *Why:* a longer prompt only fixes the first layer; most failures live lower and survive every rewrite.
+    Fix order: across layers, outside in (harness, loop, context, prompt); inside one layer, bottom up. Symptom to
+    layer to first move: `templates/layer-diagnosis.md`.
+    *Why:* a longer prompt only fixes the first layer; most failures live lower and survive every rewrite, and if
+    the check never runs no prompt rewrite helps.
 18. **Lanes by reversibility, enforced outside the model.** Reversible (read, search, test, edit a working copy) runs
     free with a trace; outward-facing (send, deploy, pay, publish) needs the user's yes; hard to undo (delete data,
     rotate secrets, force-push the main line) is a closed lane, not a high threshold. See `templates/permission-lanes.md`;
@@ -68,3 +71,25 @@ checks, memory. When an AI keeps failing, fix the harness, not the adjectives in
     is built with formulas, not typed results; the check changes one input and confirms the result moves.
     A writer never fills an expected value from memory. *Why:* a typed number looks right until the input changes,
     and a remembered value is plausible, not checked.
+23. **Put each rule on the lowest rung it fits.** A rule can live in four places: the user's head (costs attention
+    every run), the rules file (a few tokens every turn, ignored quietly under load), a hook (runs whether the model
+    remembers or not), a permission (the call is refused before it starts). A hook refuses one thing you can name in a
+    sentence (a tool matcher plus a narrow condition), and its refusal says why, so the second attempt is better.
+    After a correction typed three times, move that rule one rung down. `templates/rule_ladder_template.py` lists the
+    hard rules that still live only in the rules file.
+    *Why:* the same rule costs a little on every run in the top two places and once in the bottom two; a hook with no
+    narrow condition blocks everything and gets switched off by the next day.
+24. **Save before the squeeze.** Right before the context is compressed, a hook writes the current step, the open
+    plan and the latest decision to a file (`templates/precompact_template.py`), and the session brief points to that
+    file after a compaction.
+    *Why:* the compressed context keeps a summary and loses detail; a file reads exactly as written, including the
+    decision not to do the clever thing.
+25. **No green, no automation.** Before delegating a job, write down what "done" means as a check that can fail
+    without asking anyone's opinion (a count, a banned-phrase scan, a source opened, a render read at real size). If it
+    cannot be written, the next hour goes on the question, not the harness.
+    *Why:* a harness makes a vague task a safely vague task; a check catches only what it was written to catch.
+26. **Every side effect can run twice safely; every process can be stopped.** A write, send or post carries a key so
+    a retry does not repeat it; every subprocess and tool call has a timeout and a kill switch; a long run saves a
+    checkpoint every `{{CHECKPOINT_TURNS}}` turns (default 10) and resumes from the last safe one Retry by failure class: rule 19.
+    *Why:* retries are where duplicate emails and double writes come from, and a hung subprocess spends until
+    someone notices; both are harness bugs no prompt can fix.

@@ -1,6 +1,6 @@
 {
   "name": "karpathy-coding-kit",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "Four habits for AI coding tools (think first, simplest code, surgical changes, a check per goal), plus a script that flags changed files outside the plan and lines changed only in formatting. Made and Developed by Dr. Refaat and Dr. Khaled.",
   "author": {
     "name": "Dr. Refaat and Dr. Khaled"

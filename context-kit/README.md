@@ -11,5 +11,5 @@ read-only notes about patterns that no single record states, found by graph stru
 
 | File | What |
 |---|---|
-| `CONTEXT.md` | the method: 8 rules, each with its why |
+| `CONTEXT.md` | the method: 9 rules, each with its why (9 = the four levers of one call: selection, order, budget, stable prefix) |
 | `scripts/observe.py` | records in, clusters out (shared link pairs, connected components), one read-only note each |

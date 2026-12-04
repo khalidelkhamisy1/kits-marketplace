@@ -57,6 +57,15 @@ Present, in chat, compactly:
    with `templates/permission-lanes.md`, and name the setting or guard rule that enforces each line.
 9. **Verifier** (`templates/verifier.md`): who runs it (separate pass or agent per RULE 1) and when (before step-done).
 10. **Prune cadence** (PRINCIPLES 21): `{{PRUNE_EVERY}}`, default monthly or on a model change; ask.
+11. **Rule rungs** (PRINCIPLES 23): for each Q6 answer, say which rung holds it (permission, hook, rules file) and
+    why not lower. The audit reads `{{RULES_FILE}}`, `{{SETTINGS_FILES}}` and `{{HOOK_SOURCES}}`.
+    Each closed-lane path becomes a `{{CLOSED_PATH}}` deny entry in the hooks template.
+12. **Compaction save** (PRINCIPLES 24): `{{SAVE_FILE}}` and `{{SAVE_SOURCES}}` (which newest files are copied in,
+    head or tail, how many lines); `{{PLAN_FILE}}` is the steps file. If the tool has no pre-compaction event, say so.
+13. **Green per step** (PRINCIPLES 25): one failing-capable check per Q7 answer; a step with none stays manual.
+14. **Safe side effects** (PRINCIPLES 26): list the writes and sends that can repeat on retry and how each is keyed;
+    the timeout for tool calls and subprocesses; `{{CHECKPOINT_TURNS}}`, default 10. Copy
+    `templates/layer-diagnosis.md` beside the lessons file. Ask.
 
 Stop. Build only after an explicit yes. A yes to an earlier phase is not a yes to this one.
 
@@ -79,12 +88,16 @@ Use the templates; replace every `{{PLACEHOLDER}}`; delete template guidance com
   current hook format against its docs or `--help` before wiring; hook APIs change.
 - `harness/evals.py` from `evals_template.py`, plus one case per Phase 1 failure mode in `harness/evals/`;
   `LESSONS.md` from `lessons-file.md`; the step-done check calls `evals.main(quiet=True)` and requires a `lesson |` log line.
+- `harness/precompact_save.py` from `precompact_template.py` (design 12), wired to the pre-compaction event; the
+  session brief prints `{{SAVE_FILE}}` when it is newer than the last session start.
+- `harness/rule_ladder.py` from `rule_ladder_template.py` (design 11); deny rules for the closed lane go into the
+  tool's permission settings, not only the guard.
 - Ask before each install, naming the package.
 
 ## Phase 5 — Prove
 
 Show real output for each, not a claim:
-1. `python harness/gate.py --selftest`, `python harness/ingest.py --selftest`, `python harness/hook.py --selftest`, `python harness/session_start.py --selftest`, `python harness/evals.py --selftest`, `python harness/edit_loop.py --selftest`, then `python harness/evals.py` (every case passes).
+1. `python harness/gate.py --selftest`, `python harness/ingest.py --selftest`, `python harness/hook.py --selftest`, `python harness/session_start.py --selftest`, `python harness/evals.py --selftest`, `python harness/edit_loop.py --selftest`, `python harness/precompact_save.py --selftest`, `python harness/rule_ladder.py --selftest` (then once without flags, and show the table), then `python harness/evals.py` (every case passes).
    Then answer `harness-checklist.md` once; every "no" is a gap to fix or to name to the user.
 2. Every gate check on one passing and one failing example.
 3. Ingest one real source from the user; open a generated anchor link and confirm it lands on the right text.
