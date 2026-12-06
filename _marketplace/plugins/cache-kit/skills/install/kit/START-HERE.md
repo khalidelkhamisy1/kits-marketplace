@@ -12,7 +12,7 @@ You are making this project's AI sessions keep their prompt cache warm. Read `CA
 
 ## Phase 1 - Interview (skip what the files already answer, and say so)
 1. **Calls:** does the project call a model API itself, or only through an agent CLI, or both? (API callers get
-   rules 1, 5, 6 applied to their request code; CLI-only projects get rules 2, 3, 4, 8.)
+   rules 1, 5, 6 applied to their request code; CLI-only projects get rules 2, 3, 4, 8, 11, 12.)
 2. **Cache lifetime** on this plan or key, and the model's minimum cacheable length, if known.
 3. **Session start:** the hook or script that briefs a new session -> `{{SESSION_START_SCRIPT}}`; does its event
    carry cache fields (expired flag, context tokens, write estimate)?
@@ -22,7 +22,7 @@ You are making this project's AI sessions keep their prompt cache warm. Read `CA
 7. **Own engine or response cache?** (rules 9-10; skip if no).
 
 ## Phase 2 - Design (in chat, compact)
-- Table: rule 1-10 -> applies here? -> evidence (file, line) -> fine / fix.
+- Table: rule 1-12 -> applies here? -> evidence (file, line) -> fine / fix.
 - For API code: the request order you will set and where the cache marker goes.
 - The cold-resume check: where it goes in `{{SESSION_START_SCRIPT}}`, or why it is skipped.
 - The line for `{{RULES_FILE}}` (one line: no model switch, tool-server change or effort change mid-task).

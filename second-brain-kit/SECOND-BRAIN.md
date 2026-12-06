@@ -73,6 +73,24 @@ Checking is done by code, not by the model that wrote the pages.
 - Git no longer shows what an ingest changed in the pages (rule 10): Notion's page history does, and the
   manifest still records which source fed which pages.
 
+## Load layers (what the agent reads, and when)
+19. **Put each piece of knowledge in the layer that loads only when it is needed.** Four layers: the map (rules
+    file, loads every session: where things live, naming, how to answer); path rules (load only when the agent
+    touches matching files: one folder's or one file type's rules); skills (load when invoked or matched: multi-step
+    procedures); memory the agent writes itself (loads every session, truncated at its tool's cap: corrections and
+    preferences). Keep the map under {{MAP_LINES}} lines (default 200).
+    *Why:* every always-loaded line costs tokens on every turn and lowers how well the whole file is followed; a rule
+    for one folder loaded everywhere is paid for everywhere.
+20. **Imports organize; they do not save.** A file imported into the map loads every session like the map itself;
+    import only the always-on core. Notes for people go in comments the loader strips, where the tool supports it.
+    A rule typed only in chat is gone after compaction; if it matters, it goes in a file.
+    *Why:* people split a long map into imports and believe it got cheaper; the agent still pays for every line.
+21. **Every skill ends with a `Gotchas` section, and the trigger leads its description.** Each new mistake in that job
+    becomes one more line there; the first words of the description say when to use it.
+    *Why:* the listing shows only the description until the agent decides, and a lesson written into the skill is the
+    one lesson nobody pays to learn twice. Put the most important lines at the top: after compaction a tool may
+    keep only the start of each invoked skill.
+
 ## Where it breaks (say these out loud before installing)
 - **Dead zone:** below roughly 50-100 sources a wiki behaves like good search; setup is paid, little gained.
 - **A bad source spreads:** one wrong source has already touched many pages. The hash manifest, quote check and

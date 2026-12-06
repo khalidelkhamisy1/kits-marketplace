@@ -93,3 +93,18 @@ checks, memory. When an AI keeps failing, fix the harness, not the adjectives in
     checkpoint every `{{CHECKPOINT_TURNS}}` turns (default 10) and resumes from the last safe one Retry by failure class: rule 19.
     *Why:* retries are where duplicate emails and double writes come from, and a hung subprocess spends until
     someone notices; both are harness bugs no prompt can fix.
+27. **Judge a model-run eval on its worst of three.** Every case that a model runs (not a deterministic replay) runs
+    `{{EVAL_RUNS}}` times (default 3) and passes only if the worst run passes. Start the set from 20-50 real tasks the
+    agent already got wrong.
+    *Why:* agents are not deterministic; a 75% pass rate per run passes all three runs only 42% of the time, so one
+    green run says almost nothing.
+28. **A refusal tells the agent what to do next.** Every deny, failed check and tool error names the field or rule that
+    failed, what a valid value looks like, and the next move ("use the Edit tool", "add `done_when` to the card").
+    *Why:* a bare "invalid request" makes the agent guess, and it usually guesses wrong; structured errors raise task
+    completion and halve the tokens per success.
+29. **Restart when the agent keeps agreeing.** Five accepted suggestions in a row with no pushback, or a fluent
+    paragraph explaining why an error does not matter, ends the session: write a handoff and start a clean one. Rules
+    that must never be summarised away (safety, hard limits, fixed contracts) live in a file the agent re-reads after
+    every reset (rule 24).
+    *Why:* something wrong got in early and everything after treats it as fact; the confident wrong answer is the
+    typical agent failure, and people catch it more often than tests do.

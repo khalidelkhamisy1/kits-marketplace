@@ -53,4 +53,16 @@ serving engine or add a response cache.
     measure the exact byte-identical repeat rate first and prefer an exact-match response cache.
     *Why:* no threshold separates a paraphrase from a negation; the cache checks similarity, never correctness.
 
+11. **Route by prefix, not by idleness.** Send a follow-up to the agent or session that already holds its context
+    (resume it, message it) instead of a fresh or less busy one; when several workers serve the same stable prefix,
+    keep that prefix on the same worker.
+    *Why:* inference servers route a request to the replica that already cached its prefix for the same reason;
+    a fresh worker re-reads and re-pays the whole prefix before its first useful token.
+12. **Know what is safe mid-task, and give side work its own context.** Editing files, invoking skills and commands,
+    and changing the permission mode leave the prefix alone (check your tool's list). A cheaper model for a side job
+    runs as a forked sub-agent with its own model, never as a switch of the main session's model; a sub-agent returns
+    a short summary (1-2k tokens), not its whole search.
+    *Why:* a model switch re-reads the whole history with no cache hits, while a fork pays only for its own small
+    context; output costs several times input, so a long unread report is the dearest token bought.
+
 **Will not do:** make a cold cache warm. When the prefix truly changed, the full price is the price.

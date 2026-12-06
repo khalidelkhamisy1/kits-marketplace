@@ -49,5 +49,10 @@ a yes" into a register, a wall and a log.
     *Why:* a good record on drafts says nothing about deleting; and the short list a person will always sign stays short.
 12. **Rate a new tool before its first use.** A new connector stops at the register, gets a lane, then gets used.
     *Why:* the moment a tool is connected is the only moment nobody is yet depending on it.
+13. **Keep the asks few; make the rest boundaries.** Ask only for the handful of actions a person would really stop
+    for. Everything else is a wall the agent cannot cross (writable folders, allowed network domains) set at the
+    operating-system level so every child process is covered, with short-lived credentials scoped to one job.
+    *Why:* people approve over 90% of prompts; a prompt always clicked through is a delay, not a control, and a script
+    the agent spawns escapes an in-app rule but not an OS boundary.
 
 **Will not do:** make a model trustworthy. It limits what a wrong decision can reach.

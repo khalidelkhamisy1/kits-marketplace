@@ -18,6 +18,7 @@ You are installing agent, memory and loop habits into this project. Read `LOOPS.
 3. **Check:** the command that passes or fails an output here (gate, tests, validator) -> `{{CHECK_COMMAND}}`.
 4. **Caps:** tries before a loop stops and reports -> `{{MAX_TRIES}}` (default 3, or the harness retry cap).
    Owner review (LOOPS 14-20): turn re-ask step -> `{{TURN_STEP}}` (default 20); paused-job cap -> `{{PAUSED_CAP}}` (default 3).
+   Retro (LOOPS 21): where each repeated run writes its retro line -> `{{RUN_LOG}}` (ask; default the daily log).
 5. **Log:** where daily or run logs are written -> `{{LOG_DIR}}`; keep-rate threshold -> `{{KEEP_RATE_MIN}}` (default 0.5).
 6. **Sources:** the project's citation rule for research findings -> `{{SOURCE_RULE}}`
    (default: "Every claim names its source and date. No source, no claim.").

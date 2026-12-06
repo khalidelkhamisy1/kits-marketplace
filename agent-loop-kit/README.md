@@ -12,7 +12,7 @@ only when a real check passes or a cap is hit, with a keep-rate count that says 
 | File | For |
 |---|---|
 | `START-HERE.md` | the AI: install protocol |
-| `LOOPS.md` | everyone: 20 rules plus 4a and 6a (agent levels, memory, when a loop pays, loop spec, checks, caps, keep rate, owner review) |
+| `LOOPS.md` | everyone: 21 rules plus 4a and 6a (agent levels, memory, when a loop pays, loop spec, checks, caps, keep rate, owner review, retro after every repeated run) |
 | `templates/agent-research.md`, `agent-data.md`, `agent-code.md` | one-job agent system prompts |
 | `templates/procedure-to-agent.md` | turns a procedure people follow into agent instructions |
 | `templates/loop-spec.md` | a loop as a spec: trigger, goal, actions, verify, memory, cap, human gate, with the sign each block is wrong |

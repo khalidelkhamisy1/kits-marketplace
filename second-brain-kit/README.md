@@ -3,7 +3,7 @@
 A wiki that an AI agent writes and a no-model script checks, so sessions stop starting cold. Pages live in
 Notion (default when connected) or a markdown folder.
 
-1. Read `SECOND-BRAIN.md` (method, 18 rules, where it breaks).
+1. Read `SECOND-BRAIN.md` (method, 21 rules, where it breaks).
 2. Point the AI at `START-HERE.md`; it interviews you and designs before building anything.
 3. It builds the Notion Wiki database (or the folder), installs the linter and runs `--selftest`.
 4. It adds the hot cache, the ingest command and the two hooks from `templates/`.

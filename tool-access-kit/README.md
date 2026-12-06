@@ -11,7 +11,7 @@ closes them, and keeps a trail of what was asked.
 
 | File | What |
 |---|---|
-| `TOOL-RULES.md` | the method: 12 rules, each with its why |
+| `TOOL-RULES.md` | the method: 13 rules, each with its why |
 | `scripts/lane_check.py` | classify a tool against the lanes file; test that the hook trigger covers the tools |
 | `templates/tool-register.md` | one row per tool: read or write, reversible, external, money, lane |
 | `templates/tool_lanes.json` | the lanes file the guard reads |

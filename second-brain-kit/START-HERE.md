@@ -31,9 +31,11 @@ You are giving this project a model-maintained wiki with a no-model checker. Rea
    (`{{LANGUAGE_RULE}}`), and this week's focus (`{{THIS_WEEK}}`). Then ask whether they will give the checker
    API access (an internal integration token in `NOTION_TOKEN`, the database id in `NOTION_DB`); without it the
    lint runs only when a person asks the AI to walk the checklist, and every report must say it was not scripted.
+9. **Map size** (rules 19-21): the always-loaded rules file's line cap -> `{{MAP_LINES}}` (default 200); which of its
+   blocks belong to one folder (path rules) or are procedures (skills); do the skills have a `Gotchas` section.
 
 ## Phase 2 - Design (in chat, compact)
-- Table: rule 1-18 -> applies here? -> what exists already (file, line) -> add / skip / already covered.
+- Table: rule 1-21 -> applies here? -> what exists already (file, line) -> add / skip / already covered.
 - Notion mode: the structure from `templates/notion-structure.md` (page, Wiki database, properties, views) and the
   filled rules block from `templates/notion-rules-block.md`. Markdown mode: which checks join an existing gate and
   which run from `wiki_lint.py`; offer `vault-rules-kit` for the vault's rules file.

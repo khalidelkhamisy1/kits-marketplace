@@ -66,6 +66,9 @@ Present, in chat, compactly:
 14. **Safe side effects** (PRINCIPLES 26): list the writes and sends that can repeat on retry and how each is keyed;
     the timeout for tool calls and subprocesses; `{{CHECKPOINT_TURNS}}`, default 10. Copy
     `templates/layer-diagnosis.md` beside the lessons file. Ask.
+15. **Evals and refusals** (PRINCIPLES 27-29): which eval cases a model runs (not a replay) and how often ->
+    `{{EVAL_RUNS}}`, default 3, judged on the worst run; does every deny and check failure name the next move;
+    where the restart-on-agreement rule is written. Ask.
 
 Stop. Build only after an explicit yes. A yes to an earlier phase is not a yes to this one.
 

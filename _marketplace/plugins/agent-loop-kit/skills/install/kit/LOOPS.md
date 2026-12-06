@@ -90,3 +90,12 @@
 20. **Cap the paused jobs.** The session brief counts open handoff files; above `{{PAUSED_CAP}}` (default 3) no new job
     starts until the person closes or drops one (first line of the handoff says `(closed <date>)`).
     *Why:* when finished work piles up faster than the person reviews it, another job is not progress; it is hoping.
+
+## Compounding (every run leaves the next one cheaper)
+21. **Every scheduled or repeated run ends with a retro written to disk** (`templates/retro.md`): the step that took
+    the most turns becomes a skill or a `Gotchas` line; a failure a skill should have prevented gets its line; a
+    repeated step with no judgment in it moves to a script in the skill folder; the skill change is committed with
+    the reason, in the repository (a run that starts fresh elsewhere reads only committed skills). A routine skill
+    that runs on a cheaper model does so as a fork: `cache-kit` rule 12.
+    *Why:* without the retro each run rediscovers the same fixes at full price; with it, day 30 reads a recipe where
+    day 1 explored.

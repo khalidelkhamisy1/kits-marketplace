@@ -11,6 +11,6 @@ the exact character where two prompts stop sharing a prefix.
 
 | File | What |
 |---|---|
-| `CACHE-RULES.md` | the method: four cache layers, 10 rules, each with its why |
+| `CACHE-RULES.md` | the method: four cache layers, 12 rules, each with its why |
 | `scripts/prefix_diff.py` | two rendered prompts in, first divergence (char, line, context) out |
 | `templates/cold-resume-check.md` | session-start check: warn before resuming a big session with a cold cache |
