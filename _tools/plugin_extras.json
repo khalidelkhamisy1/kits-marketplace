@@ -120,7 +120,7 @@
         "fixed": "--prices \"${CLAUDE_PLUGIN_ROOT}/data/claude-prices.json\"",
         "args": "[logs dir] [--cheap model] [--mid model] [--since YYYY-MM-DD]",
         "desc": "What your Claude Code sessions cost at API list price: by model, by job, and on a cheaper model team.",
-        "note": "Defaults when the user gives none: logs dir = the current project's folder under ~/.claude/projects (expand ~; the folder name is the project path with every non-letter-or-digit replaced by '-'), or ~/.claude/projects for all projects if they ask for everything; --cheap claude-haiku-5-5 --mid claude-sonnet-5-5. Tell the user the prices were checked on the `_checked` date in the prices file and are API list prices: on a Pro/Max/Team plan this is what the same work would cost on the API, not what they paid."
+        "note": "Defaults when the user gives none: logs dir = the current project's folder under ~/.claude/projects (expand ~; the folder name is the project path with every non-letter-or-digit replaced by '-'), or ~/.claude/projects for all projects if they ask for everything; --cheap claude-haiku-5-5 --mid claude-sonnet-5-6. Tell the user the prices were checked on the `_checked` date in the prices file and are API list prices: on a Pro/Max/Team plan this is what the same work would cost on the API, not what they paid."
       }
     },
     "eval_neg": "كام سعر كوباية القهوة في القاهرة تقريباً؟"
