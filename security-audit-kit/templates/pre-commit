@@ -1,0 +1,3 @@
+#!/bin/sh
+# Security scan gate. Only a clean result lets the commit through; a missing Python also blocks it.
+exec python "$(git rev-parse --show-toplevel)/{{SCRIPTS_DIR}}/scan_gate.py" --hook

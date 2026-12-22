@@ -15,12 +15,13 @@ Stdlib only.
 import json
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
 MARKETPLACE = "kits"
-VERSION = "1.0.11"
+VERSION = "1.0.12"
 AUTHOR = "Dr. Refaat and Dr. Khaled"
 CREDIT = f"Made and Developed by {AUTHOR}"
 SKIP_NAMES = {"__pycache__", ".git", "node_modules", ".DS_Store"}
@@ -113,7 +114,11 @@ def add_extras(kit: Path, plugin: Path, extras: dict) -> None:
             dst.mkdir(parents=True)
             shutil.copy2(src, dst / "SKILL.md")
         sm = dst / "SKILL.md"
-        sm.write_text(set_frontmatter_name(sm.read_text(encoding="utf-8"), name), encoding="utf-8")
+        old = sm.read_text(encoding="utf-8")
+        new = set_frontmatter_name(old, name)
+        if new != old:  # already right: keep the author's bytes, line endings included
+            sm.write_text(new, encoding="utf-8")
+
     def fill(text: str) -> str:  # ready-to-use defaults for a template, and its TEMPLATE notes dropped
         for old, new in extras.get("replace", []):
             text = text.replace(old, new)
@@ -327,6 +332,12 @@ def check(kits_root: Path) -> list[str]:
             problems.append(f"{entry['name']}: kit files missing")
         if list(plugin.rglob("__pycache__")):
             problems.append(f"{entry['name']}: __pycache__ copied")
+        kit = kits_root / entry["name"]
+        if (kit / "vendor" / "MANIFEST.json").exists():  # third-party files: unchanged in the kit and in the built plugin
+            r = subprocess.run([sys.executable, str(kit / "scripts" / "vendor_check.py"), str(kit / "vendor"), "--plugin",
+                                str(plugin)], capture_output=True, text=True, encoding="utf-8", errors="replace")
+            if r.returncode:
+                problems.append(f"{entry['name']}: vendor check failed: {(r.stdout + r.stderr).strip()[-300:]}")
     return problems
 
 
@@ -344,9 +355,11 @@ def selftest() -> None:
         (kit / "templates" / "SKILL.md").write_text("---\nname: Old\ndescription: d\n---\nbody\n", encoding="utf-8")
         (kit / "templates" / "agent.md").write_text("---\nname: Big Agent\ndescription: d\nmodel: {{M}}\n---\n"
                                                     "<!-- TEMPLATE: fill M -->\nx\n", encoding="utf-8")
+        (kit / "vendor/skills/g/same").mkdir(parents=True)
+        (kit / "vendor/skills/g/same/SKILL.md").write_bytes(b"---\nname: same\ndescription: d\n---\nx\n")
         (root / "_tools").mkdir()
         (root / "_tools" / "plugin_extras.json").write_text(json.dumps({"widget-kit": {
-            "ar": "ويدجت", "skills": {"widget-rules": "templates/SKILL.md"},
+            "ar": "ويدجت", "skills": {"widget-rules": "templates/SKILL.md", "same": "vendor/skills/g/same"},
             "agents": {"big-agent": "templates/agent.md"},
             "data": {"p.json": "p.json"}, "replace": [["{{M}}", "haiku"]],
             "commands": {"w-check": {"script": "scripts/w.py", "args": "<f>", "desc": "Check \"w\".",
@@ -367,6 +380,7 @@ def selftest() -> None:
         assert "Arabic requests too: ويدجت." in sm
         p = out / "plugins/widget-kit"
         assert "name: widget-rules\n" in (p / "skills/widget-rules/SKILL.md").read_text(encoding="utf-8")
+        assert (p / "skills/same/SKILL.md").read_bytes() == b"---\nname: same\ndescription: d\n---\nx\n", "bytes kept"
         agent = (p / "agents/big-agent.md").read_text(encoding="utf-8")
         assert "name: big-agent\n" in agent and "model: haiku\n" in agent and "TEMPLATE" not in agent, agent
         hj = json.loads((p / "hooks/hooks.json").read_text(encoding="utf-8"))["hooks"]["PreToolUse"][0]

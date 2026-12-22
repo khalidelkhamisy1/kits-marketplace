@@ -9,13 +9,14 @@ install in the right order, each building on what the one before it built.
 | 1 Base | `harness-kit` | always first: rules file, step plan, memory, gates, hooks; every other kit plugs into it |
 | 2 Safety | `tool-access-kit` | the agent can reach tools, connectors or the shell |
 | 2 Safety | `zero-trust-kit` | it reads untrusted content (web, email, uploads) or holds secrets |
-| 2 Safety | `security-audit-kit` | there is code to review for vulnerabilities |
+| 2 Safety | `security-audit-kit` | an app is being built, or there is code to review for vulnerabilities |
 | 3 Cost | `cost-control-kit` | sessions are long or many; you want to know what they cost |
 | 3 Cost | `cache-kit` | an app or agent calls a model API repeatedly |
 | 4 Knowledge | `second-brain-kit` | notes, sources or decisions should outlive one session (Notion or markdown) |
 | 4 Knowledge | `context-kit` | there are records (logs, meetings, decisions) to find patterns in; after second-brain |
 | 4 Knowledge | `vault-rules-kit` | markdown mode only: a notes vault needs its rules file (Notion mode has it built in) |
 | 5 Code | `karpathy-coding-kit` | the project has code the agent edits |
+| 5 Code | `vibe-coding-kit` | an app or feature is built with an agent from idea to delivery; after `security-audit-kit` and `karpathy-coding-kit` |
 | 6 Agents | `agent-routing-kit` | there are many specialist agents to choose from |
 | 6 Agents | `agent-loop-kit` | work should repeat until a real check passes |
 | 6 Agents | `agent-pipeline-kit` | writing from sources where every sentence needs its quote |

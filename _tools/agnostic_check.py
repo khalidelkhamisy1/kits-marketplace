@@ -9,6 +9,7 @@ Usage:  python agnostic_check.py KIT_DIR [--terms FILE]   -> findings, exit 0 cl
         python agnostic_check.py --selftest
 Stdlib only.
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -34,11 +35,17 @@ def load_terms(*files):
 def check(kit, terms):
     term_re = re.compile("|".join(re.escape(t) for t in terms), re.I) if terms else None
     found = []
+    # Third-party files copied unchanged, listed by hash in a MANIFEST.json: their author's product names are not our leak.
+    vendored = set()
+    for m in Path(kit).rglob("MANIFEST.json"):
+        listed = json.loads(m.read_text(encoding="utf-8"))
+        if isinstance(listed, dict) and isinstance(listed.get("files"), dict):
+            vendored |= {m, *(m.parent / f for f in listed["files"])}
     for p in sorted(Path(kit).rglob("*")):
         if not p.is_file() or p.suffix.lower() not in TEXT:
             continue
         for n, line in enumerate(p.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
-            hits = [("term", term_re.search(line))] if term_re else []
+            hits = [("term", term_re.search(line))] if term_re and p not in vendored else []
             hits += [(k, rx.search(line)) for k, rx in PATTERNS.items()]
             for kind, m in hits:
                 if m:
@@ -54,7 +61,12 @@ def selftest():
         (k / "bad.md").write_text("Built for Acme Corp.\nSee D:\\work\\x.\nMail a@b.com\nقاعدة\n", encoding="utf-8")
         out = check(k, ["acme corp"])
         kinds = sorted(re.search(r"\[(\w+)\]", f).group(1) for f in out)
-        ok = kinds == ["email", "path", "script", "term"] and all(f.startswith("bad.md") for f in out)
+        (k / "vendor").mkdir()
+        (k / "vendor" / "MANIFEST.json").write_text('{"files": {"a.md": "0"}}', encoding="utf-8")
+        (k / "vendor" / "ours.md").write_text("Acme Corp\n", encoding="utf-8")
+        (k / "vendor" / "a.md").write_text("Acme Corp\nD:\\work\\x\n", encoding="utf-8")
+        extra = [f for f in check(k, ["acme corp"]) if f not in out]
+        ok = [f.split(": ")[0] for f in extra] == ["vendor/a.md:2", "vendor/ours.md:1"] and "[path]" in extra[0] and kinds == ["email", "path", "script", "term"] and all(f.startswith("bad.md") for f in out)
     print("agnostic_check selftest " + ("ok" if ok else f"FAIL {out}"))
     return 0 if ok else 1
 

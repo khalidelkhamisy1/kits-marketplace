@@ -1,0 +1,5 @@
+# Third-party files stay byte for byte as published; shell files break with Windows line endings.
+vibe-coding-kit/vendor/** -text
+_marketplace/plugins/vibe-coding-kit/** text eol=lf
+**/templates/pre-commit text eol=lf
+.githooks/* text eol=lf

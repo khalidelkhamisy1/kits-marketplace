@@ -4,6 +4,8 @@ The method: look for a real broken trust boundary, try hard to disprove it, and 
 source evidence and the smallest fix. Built for a small team whose coding agent works behind a guard hook. The skill
 in `skill/security-audit/` carries the full prompts; these rules are what the harness holds the agent to.
 
+This audit is the last stage. What happens before it, while the app is being built, is in `BUILD-SECURITY.md`.
+
 ## When to audit
 1. **Guidance by default, full audit only on an explicit ask.** A security question or a focused review uses the
    relevant guide only, writes no files and starts no six-phase run. The full workflow runs when the user asks for an

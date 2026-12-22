@@ -1,0 +1,13 @@
+{
+  "semgrep_configs": ["p/default"],
+  "no_dependencies": false,
+  "min_package_age_days": 14,
+  "approved_dependencies": [],
+  "private_packages": [],
+  "accepted": {
+    "{{SCRIPTS_DIR}}/deps_check.py": {
+      "httpsconnection-detected": "fixed registry address; Python 3 checks the certificate"
+    }
+  },
+  "off": {}
+}

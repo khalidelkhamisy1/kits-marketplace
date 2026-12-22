@@ -202,12 +202,32 @@
     "eval_neg": "اقترحلي اسم لدفتر ملاحظات ورقي."
   },
   "security-audit-kit": {
-    "ar": "فحص أمان، ثغرات، اختبار اختراق، مراجعة أمان الكود",
+    "ar": "فحص أمان، ثغرات، اختبار اختراق، مراجعة أمان الكود، تأمين التطبيق وقت البناء، بوابة فحص قبل الحفظ",
     "skills": {
       "security-audit": "skill/security-audit"
     },
     "eval": "عايز أضيف للمشروع ده نظام فحص أمان للكود يدور على الثغرات، ركّبهولي.",
-    "eval_neg": "إيه أحسن طريقة أختار بيها باسورد قوي لإيميلي الشخصي؟"
+    "eval_neg": "إيه أحسن طريقة أختار بيها باسورد قوي لإيميلي الشخصي؟",
+    "agents": {
+      "security-reviewer": "agents/security-reviewer.md"
+    },
+    "commands": {
+      "scan-gate": {
+        "script": "scripts/scan_gate.py",
+        "args": "[--all] [--base <ref>]",
+        "desc": "Scan staged files (or the whole project) for secrets, risky code and bad packages. A check that did not run is a failure."
+      },
+      "deps-check": {
+        "script": "scripts/deps_check.py",
+        "args": "[--base <ref>]",
+        "desc": "Check that every new package exists, is not brand new and has a person's yes."
+      },
+      "build-gate": {
+        "script": "scripts/build_gate.py",
+        "args": "<build folder> [--compare <record>]",
+        "desc": "Check the folder people will receive for private files, keys and changes since review."
+      }
+    }
   },
   "talking-screen-reel-kit": {
     "ar": "ريل، فيديو شرح، فيديو بكلم فيه مع تسجيل شاشة، مونتاج",
@@ -240,5 +260,54 @@
     "ar": "جهّز المشروع ده، ابنيلي الهارنس والسكند برين وكل حاجة، سطّب الـ kits المناسبة، إعداد مشروع جديد",
     "eval": "عايز أجهّز المشروع ده كله: الهارنس والسكند برين وكل اللي محتاجه، ابدأ.",
     "eval_neg": "إيه الفرق بين المشروع والبرنامج؟ جاوب في سطر."
+  },
+  "vibe-coding-kit": {
+    "ar": "فايب كودنج، ابني أبليكيشن من الفكرة للتسليم، نظام شغل صحي للبرمجة مع Claude، مهارات ماتبوك، مهام واختبارات ومراجعة وأمان",
+    "skills": {
+      "ask-matt": "vendor/skills/engineering/ask-matt",
+      "code-review": "vendor/skills/engineering/code-review",
+      "codebase-design": "vendor/skills/engineering/codebase-design",
+      "diagnosing-bugs": "vendor/skills/engineering/diagnosing-bugs",
+      "domain-modeling": "vendor/skills/engineering/domain-modeling",
+      "grill-with-docs": "vendor/skills/engineering/grill-with-docs",
+      "implement": "vendor/skills/engineering/implement",
+      "implement-spec": "vendor/skills/engineering/implement-spec",
+      "improve-codebase-architecture": "vendor/skills/engineering/improve-codebase-architecture",
+      "pr": "vendor/skills/engineering/pr",
+      "prototype": "vendor/skills/engineering/prototype",
+      "research": "vendor/skills/engineering/research",
+      "retro": "vendor/skills/engineering/retro",
+      "setup-matt-pocock-skills": "vendor/skills/engineering/setup-matt-pocock-skills",
+      "tdd": "vendor/skills/engineering/tdd",
+      "to-spec": "vendor/skills/engineering/to-spec",
+      "to-tickets": "vendor/skills/engineering/to-tickets",
+      "triage": "vendor/skills/engineering/triage",
+      "wayfinder": "vendor/skills/engineering/wayfinder",
+      "wizard": "vendor/skills/engineering/wizard",
+      "grill-me": "vendor/skills/productivity/grill-me",
+      "grilling": "vendor/skills/productivity/grilling",
+      "handoff": "vendor/skills/productivity/handoff",
+      "teach": "vendor/skills/productivity/teach",
+      "to-questionnaire": "vendor/skills/productivity/to-questionnaire",
+      "wait-what": "vendor/skills/productivity/wait-what",
+      "writing-for-agents": "vendor/skills/productivity/writing-for-agents",
+      "secure-flow": "skills/secure-flow",
+      "security-axis": "skills/security-axis",
+      "ship-gate": "skills/ship-gate"
+    },
+    "commands": {
+      "ticket-check": {
+        "script": "scripts/ticket_check.py",
+        "args": "<ticket file or folder>",
+        "desc": "Refuse a ticket with no success condition, no security line or no check the owner can do on screen."
+      },
+      "vendor-check": {
+        "script": "scripts/vendor_check.py",
+        "args": "[vendor folder]",
+        "desc": "Prove that the copied skills are byte for byte what their author published."
+      }
+    },
+    "eval": "عايز أركّب نظام فايب كودنج صحي على المشروع ده، من الفكرة لحد التسليم.",
+    "eval_neg": "اشرحلي يعني إيه متغير في بايثون."
   }
 }

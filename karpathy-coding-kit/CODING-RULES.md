@@ -1,8 +1,9 @@
 # Coding Rules
 
 Four habits that stop an AI coding tool from guessing, overbuilding and editing what it was not asked to touch.
-From Andrej Karpathy's public notes on LLM coding mistakes (MIT-licensed guideline file). Bias: caution over
-speed; on a trivial task, use judgment.
+After the guideline file by forrestchang (https://github.com/multica-ai/andrej-karpathy-skills, which states MIT),
+based on Andrej Karpathy's public notes on LLM coding mistakes. Bias: caution over speed; on a trivial task, use
+judgment.
 
 ## 1. Think before coding
 1. **State the assumptions** before the first edit; if one is uncertain, ask.

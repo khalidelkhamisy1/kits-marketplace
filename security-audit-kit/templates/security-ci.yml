@@ -1,0 +1,52 @@
+# TEMPLATE: copy to .github/workflows/security.yml and make "security" a REQUIRED check on the main branch.
+# The commit hook on a computer can be skipped; a required check cannot. It still runs the gate files of the change itself,
+# so a person must read the warnings of the last step before merging.
+name: security
+on:
+  pull_request:
+  push:
+    branches: ["{{MAIN_BRANCH}}"]
+permissions:
+  contents: read
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install the scanners (pinned, checksum verified)
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/bin"; cd "$RUNNER_TEMP/bin"
+          curl -fsSLo g.tgz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  g.tgz" | sha256sum -c -
+          tar -xzf g.tgz gitleaks
+          curl -fsSLo osv-scanner https://github.com/google/osv-scanner/releases/download/v2.7.0/osv-scanner_linux_amd64
+          echo "160c6253e2922e9e0a6a9771c5c4c40a4b3c6090b34a3cdd5e80c96cc2e4218b  osv-scanner" | sha256sum -c -
+          chmod +x gitleaks osv-scanner
+          python -m pip install --disable-pip-version-check semgrep==1.186.0
+          echo "$PWD" >> "$GITHUB_PATH"
+      - name: The gate still catches planted mistakes
+        run: python "{{SCRIPTS_DIR}}/scan_gate.py" --selftest
+      - name: Scan gate
+        run: |
+          set -eu
+          if git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            python "{{SCRIPTS_DIR}}/scan_gate.py" --all --base "$BASE"
+          else
+            python "{{SCRIPTS_DIR}}/scan_gate.py" --all
+          fi
+      - name: Point out deleted tests and changed gate files
+        if: ${{ !cancelled() }}
+        run: |
+          git cat-file -e "$BASE^{commit}" 2>/dev/null || exit 0
+          git diff --name-status "$BASE" HEAD | grep -E '^D.*(test|spec)' | sed 's/^/::warning::deleted test: /' || true
+          git diff --name-only "$BASE" HEAD | grep -E '^(\.github/|\.githooks/|\.claude/|scan-gate\.json|\.semgrepignore|\.gitleaks)|(scan_gate|deps_check|build_gate)\.py$' | sed 's/^/::warning::gate file changed, a person must look: /' || true
