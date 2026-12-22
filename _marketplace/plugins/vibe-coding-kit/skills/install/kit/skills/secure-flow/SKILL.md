@@ -16,15 +16,16 @@ Skills marked **typed** can only be started by the user. Give them the exact lin
 
 ## 2. Pick the lane
 **Light** only when the change fits in one sentence and touches none of: sign-in, access, personal data, money, secrets,
-files from users, the network, a new package. Everything else is **full**. In doubt, full. Say which lane and why.
+files from users, the network, a new package, the database's tables. Everything else is **full**. In doubt, full. Say which lane and why.
 
-Light: failing test that shows the fault, smallest fix, commit through the scan gate, the user's check on screen. Done.
+Light: failing test that shows the fault, smallest fix in the rule's one home (see the back-end map), commit through the scan gate, the user's check on screen. Done.
 
 ## 3. Full lane
 | Stage | The user types | Add |
 |---|---|---|
 | Interview | `/vibe-coding-kit:grill-with-docs` | Ask who may read, change and delete each kind of record; which secrets and paid services; where it runs. Fill the access matrix and risk register |
-| Spec | `/vibe-coding-kit:to-spec` | Under Further Notes link the risk register. Under Testing Decisions list the refusals to test with two users |
+| Back end | nothing, you start it | App stores data: `vibe-coding-kit:backend-map` before the spec, and again when a change adds a kind of record, a rule, a write or a table change |
+| Spec | `/vibe-coding-kit:to-spec` | Under Further Notes link the risk register, under Implementation Decisions the back-end map; its tests go under Testing Decisions. Under Testing Decisions list the refusals to test with two users |
 | Tickets | `/vibe-coding-kit:to-tickets` | On each ticket the three lines below, then run `ticket_check.py`; fix until it passes |
 | Build | `/vibe-coding-kit:implement <ticket>` | One ticket, one fresh session. A new package is named to the user first. The scan gate runs on commit |
 | Review | runs inside the build | Then use `vibe-coding-kit:security-axis` when the ticket has a security condition or a new package |

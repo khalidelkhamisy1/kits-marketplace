@@ -291,6 +291,7 @@
       "to-questionnaire": "vendor/skills/productivity/to-questionnaire",
       "wait-what": "vendor/skills/productivity/wait-what",
       "writing-for-agents": "vendor/skills/productivity/writing-for-agents",
+      "backend-map": "skills/backend-map",
       "secure-flow": "skills/secure-flow",
       "security-axis": "skills/security-axis",
       "ship-gate": "skills/ship-gate"
@@ -300,6 +301,11 @@
         "script": "scripts/ticket_check.py",
         "args": "<ticket file or folder>",
         "desc": "Refuse a ticket with no success condition, no security line or no check the owner can do on screen."
+      },
+      "map-check": {
+        "script": "scripts/map_check.py",
+        "args": "<back-end map file>",
+        "desc": "Refuse a back-end map that is unfilled or names a function, constraint or test that does not exist."
       },
       "vendor-check": {
         "script": "scripts/vendor_check.py",

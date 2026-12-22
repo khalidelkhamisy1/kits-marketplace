@@ -3,10 +3,13 @@
 - Commands: run `{{RUN_COMMAND}}`; all tests `{{TEST_COMMAND}}`; one file `{{TEST_ONE_COMMAND}}`; types `{{TYPECHECK_COMMAND}}`.
 - While building, run the tests nearest to the change; all tests once before the commit.
 - Lanes: light only when it fits in one sentence and touches no sign-in, access, personal data, money, secrets, user
-  files, network or new package. Otherwise the full flow (`vibe-coding-kit:secure-flow`). In doubt, full.
+  files, network, new package or the database's tables. Otherwise the full flow (`vibe-coding-kit:secure-flow`). In doubt, full.
 - Call these skills by full name, `vibe-coding-kit:<skill>`.
 - Interview and spec: cover who may see what (`{{ACCESS_MATRIX_PATH}}`), secrets, money, where it runs. Security tests go
   under Testing Decisions.
+- Data: `{{BACKEND_MAP_PATH}}` names the one home of each rule. Read it before writing a rule or a write; a new kind of
+  record, rule, write or table change starts with `vibe-coding-kit:backend-map`. Before the commit run
+  `python {{SCRIPTS_DIR}}/map_check.py {{BACKEND_MAP_PATH}}`.
 - Every ticket: `Security:` with `Security test:`, or `Security: none, because ...`; and `Owner check:` written in
   {{OWNER_LANGUAGE}} for {{OWNER}}. Run `python {{SCRIPTS_DIR}}/ticket_check.py <ticket>` before building.
 - At most {{MAX_BUILDERS}} building agent(s) at a time. Make its work folder from the integration branch.

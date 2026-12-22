@@ -24,7 +24,7 @@ GATE_FILE = re.compile(
     r"(^|[/\\\s\"'=])(\.githooks([/\\\s\"']|$)|\.husky([/\\\s\"']|$)|\.git[/\\](hooks|config)|\.github[/\\]workflows|\.gitlab-ci\.yml"
     r"|\.claude[/\\](settings[\w.]*\.json|hooks|agents|kit-guards\.json)|\.mcp\.json|scan-gate\.json|\.semgrepignore"
     r"|\.gitleaks(\.toml|ignore)|osv-scanner\.toml|\.pre-commit-config\.yaml"
-    r"|([\w.\-/\\]*[/\\])?(scan_gate|deps_check|build_gate|command_guard|ticket_check|vendor_check)\.py)", re.I)
+    r"|([\w.\-/\\]*[/\\])?(scan_gate|deps_check|build_gate|command_guard|ticket_check|map_check|vendor_check)\.py)", re.I)
 REDIRECT = re.compile(r">{1,2}\s*(?!&)(\"[^\"]*\"|'[^']*'|[^\s;|&)]+)")
 HEREDOC = re.compile(r"^([^\n]*?)<<-?[ \t]*(['\"]?)(\w+)\2([^\n]*)\n(.*?)^[ \t]*\3[ \t]*$", re.S | re.M)
 HERESTRING = re.compile(r"@(['\"])[ \t]*\r?\n(.*?)\n\1@", re.S)

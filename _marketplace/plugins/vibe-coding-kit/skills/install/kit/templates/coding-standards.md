@@ -18,5 +18,24 @@
 12. An error is handled or passed on, never swallowed.
 13. A test checks behaviour through the public interface and fails when that behaviour breaks.
 
+## Back end
+Search the whole repository, not only the diff: a second copy of an old rule is not visible in a diff.
+14. A business rule has one home, named in `{{BACKEND_MAP_PATH}}`. A second copy, reworded or not, is a violation. A check
+    repeated on the screen for comfort is not, and neither is a database constraint that backs the home.
+15. Screens, scripts, imports, timers and payment messages change a record through the same module.
+16. A write that depends on a value read earlier checks that value inside the write itself, or locks the row.
+17. Writes that belong together share one transaction. No network call inside it.
+18. An action that would do harm if it arrived twice has a unique key in the database and returns the first result, or is
+    refused.
+19. Required, unique, in-range and pointing-at-something are constraints in the database. Unique, range and
+    reference constraints have a name.
+20. A stored total or status has one writer. A copied price or name records what was true then, and the map says so.
+21. Deleting a parent never deletes history such as payments.
+22. Money is never a floating number. Moments are stored in UTC; future appointments as local time
+    with the zone name.
+23. A table change is a new numbered file; a file that already ran is not edited.
+24. A list that can grow has a limit and a fixed order, and does not run one query per row.
+25. A new kind of record, rule or write is in the map, with its test.
+
 ## This project
 <!-- TEMPLATE: add rules that surprised someone here. Delete the ones a tool already enforces. -->

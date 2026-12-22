@@ -23,6 +23,7 @@ Run each line, keep its output, and mark it **ran and passed**, **failed** or **
 | 9 | Accepted risks | each one explained in plain words, with a person's name and a date to look again |
 | 10 | Audit | first release, or a change to access, money or secrets: `security-audit-kit:security-audit` |
 | 11 | Security review | every finding of `security-axis` in this version is answered |
+| 12 | Back-end map, when data is stored | this kit's `map_check.py <map> --final`: every rule and action built, none only planned |
 
 A line that truly does not apply (no stored data, so nothing to restore) is written as "does not apply" with the reason,
 and the user agrees to it.

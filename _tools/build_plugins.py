@@ -21,7 +21,7 @@ import tempfile
 from pathlib import Path
 
 MARKETPLACE = "kits"
-VERSION = "1.0.12"
+VERSION = "1.0.13"
 AUTHOR = "Dr. Refaat and Dr. Khaled"
 CREDIT = f"Made and Developed by {AUTHOR}"
 SKIP_NAMES = {"__pycache__", ".git", "node_modules", ".DS_Store"}
