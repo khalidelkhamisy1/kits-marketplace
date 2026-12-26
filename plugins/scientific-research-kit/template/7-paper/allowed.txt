@@ -1,0 +1,1 @@
+# names that hold a digit, one per line, for example: Type 2. Never a result.

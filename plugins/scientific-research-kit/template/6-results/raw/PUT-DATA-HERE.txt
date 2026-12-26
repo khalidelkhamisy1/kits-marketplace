@@ -1,0 +1,1 @@
+Save the data as data.csv in this folder. One row per animal, patient or dish. No names.

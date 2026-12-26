@@ -270,6 +270,12 @@ def build(kits_root: Path, out: Path) -> list[str]:
                         "author": {"name": AUTHOR}})
         built.append(kit.name)
 
+    # Ready-made plugins (plugins/<name>/ with its own plugin.json) are listed as they are, with their own version.
+    for pj in sorted((kits_root / "plugins").glob("*/.claude-plugin/plugin.json")):
+        m = json.loads(pj.read_text(encoding="utf-8"))
+        entries.append({"name": m["name"], "source": f"./plugins/{pj.parent.parent.name}", "description": m["description"],
+                        "version": m["version"], "author": m["author"]})
+
     manifest_file = kits_root / ".claude-plugin" / "marketplace.json"
     manifest_file.parent.mkdir(exist_ok=True)
     manifest_file.write_text(json.dumps({
@@ -324,6 +330,8 @@ def check(kits_root: Path) -> list[str]:
         pj = json.loads((plugin / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
         if pj["name"] != entry["name"] or not re.fullmatch(r"[a-z0-9-]+", pj["name"]):
             problems.append(f"{entry['name']}: bad plugin name")
+        if entry["source"].startswith("./plugins/"):  # ready-made: it has no install skill or kit folder
+            continue
         sm = (plugin / "skills" / "install" / "SKILL.md").read_text(encoding="utf-8")
         m = re.match(r'---\nname: install\ndescription: "([^"\n]+)"\n---\n', sm)
         if not m or len(m.group(1)) > 1024:
