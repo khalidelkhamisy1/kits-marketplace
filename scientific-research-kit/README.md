@@ -52,8 +52,6 @@ One place: `.claude/settings.json` in your project. Main and hard readings: Opus
 
 Your search words and paper numbers go to PubMed, Europe PMC, Crossref and doi.org. What you type and the files Claude reads go to Anthropic. Do not put patients' names in a project.
 
-Writing, citations and review are **Smart Writer by Dr Mohamed Salah** (MIT). Method notes follow Dr Mahmoud's course. Details: `third_party/README.md`.
-
 ## A request
 
 This kit exists because of Abeer. The maker writes:
