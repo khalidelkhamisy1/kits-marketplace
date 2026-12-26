@@ -318,7 +318,7 @@ def g8(root):
 
 
 CHECKS = {1: g1, 2: g2, 3: g3, 4: g4, 5: g5, 6: g6, 7: g7, 8: g8}
-SKIP = re.compile(r"(^|[\\/])(requests|pdf|Papers Examples|My Papers Style|__pycache__)([\\/]|$)|~\$|draft\.previous\.md$|style-report\.md$|story-skeleton\.md$|papers\.csv$|search-log\.csv$")
+SKIP = re.compile(r"(^|[\\/])(requests|pdf|Papers Examples|My Papers Style|__pycache__)([\\/]|$)|~\$|draft\.previous\.md$|style-report\.md$|style-extra\.md$|story-skeleton\.md$|papers\.csv$|search-log\.csv$")
 
 
 def fingerprint(root, n):

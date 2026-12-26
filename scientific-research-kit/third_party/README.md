@@ -7,7 +7,7 @@ His licence, notices, readme, change log and research report are in `smart-write
 
 His files, at the paths his plugin uses: `agents/` writer, citation-finder, citation-verifier, reviewer, abbreviation-checker; `commands/new-paper.md`; `skills/` academic-writing, citations, humanizer; `hooks/pipeline_hook.py`.
 
-Changed by this kit: one line, `effort: high`, was added at the top of `agents/citation-verifier.md` and `agents/reviewer.md`. `hooks/hooks.json` is new and calls his hook as before. The icon and his plugin files were left out. Nothing else was changed.
+Changed by this kit: one line, `effort: high`, was added at the top of `agents/citation-verifier.md` and `agents/reviewer.md`. `hooks/hooks.json` is new and calls his hook as before. The icon and his plugin files were left out. Nothing else was changed. `scripts/style_extra.py` is ours: it adds wording checks beside his `style_lint.py` and does not touch it.
 
 To update: copy the same paths from a newer version, add the two lines again, run `tests/run_all.py`, and write the new commit here.
 
