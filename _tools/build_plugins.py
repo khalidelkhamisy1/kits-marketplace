@@ -242,6 +242,12 @@ def build(kits_root: Path, out: Path) -> list[str]:
 
     entries, built = [], []
     for kit in sorted(p for p in kits_root.iterdir() if p.is_dir() and p.name.endswith("-kit")):
+        ready = kit / ".claude-plugin" / "plugin.json"
+        if ready.exists():  # the kit is a plugin already: listed as it is, with its own version, nothing wrapped around it
+            m = json.loads(ready.read_text(encoding="utf-8"))
+            entries.append({k: m[k] if k != "source" else f"./{kit.name}" for k in ("name", "source", "description", "version", "author")})
+            built.append(kit.name)
+            continue
         readme, start = kit / "README.md", kit / "START-HERE.md"
         if not (readme.exists() and start.exists()):
             print(f"skip {kit.name}: needs README.md and START-HERE.md")
@@ -269,12 +275,6 @@ def build(kits_root: Path, out: Path) -> list[str]:
                         "description": manifest["description"], "version": VERSION,
                         "author": {"name": AUTHOR}})
         built.append(kit.name)
-
-    # Ready-made plugins (plugins/<name>/ with its own plugin.json) are listed as they are, with their own version.
-    for pj in sorted((kits_root / "plugins").glob("*/.claude-plugin/plugin.json")):
-        m = json.loads(pj.read_text(encoding="utf-8"))
-        entries.append({"name": m["name"], "source": f"./plugins/{pj.parent.parent.name}", "description": m["description"],
-                        "version": m["version"], "author": m["author"]})
 
     manifest_file = kits_root / ".claude-plugin" / "marketplace.json"
     manifest_file.parent.mkdir(exist_ok=True)
@@ -330,7 +330,7 @@ def check(kits_root: Path) -> list[str]:
         pj = json.loads((plugin / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
         if pj["name"] != entry["name"] or not re.fullmatch(r"[a-z0-9-]+", pj["name"]):
             problems.append(f"{entry['name']}: bad plugin name")
-        if entry["source"].startswith("./plugins/"):  # ready-made: it has no install skill or kit folder
+        if entry["source"] == f"./{entry['name']}":  # a kit that is a plugin already: no install skill or kit folder
             continue
         sm = (plugin / "skills" / "install" / "SKILL.md").read_text(encoding="utf-8")
         m = re.match(r'---\nname: install\ndescription: "([^"\n]+)"\n---\n', sm)

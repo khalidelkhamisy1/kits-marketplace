@@ -23,7 +23,7 @@ KEY = re.compile(r"@([\w:.-]*\w)")
 DROP = [re.compile(p, re.I) for p in (
     r"\[[^\]]*@[^\]]*\]", r"\u26a0\ufe0f?[^\n]*", r"https?://\S+", r"\b10\.\d{4,}/\S+", r"\b(?:PMID|PMCID|DOI|NCT|ISBN)[:\s]*\S+",
     r"\b(?:fig(?:ure)?s?|tables?|sections?|eqs?|equations?|supplementary|panels?|phase|stage|grade|arrive)\.?\s*S?\d+[A-Za-z]?(?:\s*(?:,|and|to|[-\u2013])\s*S?\d+[A-Za-z]?)*(?!\s*(?:%|mg|ml|kg|\.\d))",
-    r"\b[A-Za-z\u0370-\u03ff][A-Za-z\u0370-\u03ff]*[-\u2013\u2011]?\d+[\w\u0370-\u03ff]*(?:[-\u2013]\d+)?(?!\.\d)", r"(?-i:\b\d+[-\u2011][A-Z][A-Z0-9]*\b)", r"\bp-?\d+\b")]
+    r"\b[A-Za-z\u0370-\u03ff][A-Za-z\u0370-\u03ff]*[-\u2013\u2011]?\d+[\w\u0370-\u03ff]*(?:[-\u2013]\d+)?(?!\.\d)", r"\b(?-i:[0-9]+[-\u2011][A-Z][A-Z0-9]*)\b", r"\bp-?\d+\b")]
 
 
 def canon(n):

@@ -151,7 +151,7 @@ def main():
     # after closing
     assert "Only the kit" in hook("Write", file_path="logs/stages.json") and hook("Bash", command="echo {} > logs/stages.json") and hook("Bash", command="python -c \"open('logs/stages.json','w')\""); caught.append("closing a stage by editing the record")
     A("5-evidence/coverage.md", "new line\n"); assert gate.state(r)[5] == "changed" and "Stage 5" in hook("Edit", file_path="7-paper/draft.md"); caught.append("working on after an earlier stage changed")
-    for free in (dict(command="python \"C:/kit/scripts/gate.py\" . --stage 5"), dict(command="git status"), dict(command="ls 7-paper"), dict(command="cat logs/stages.json"), dict(command="grep \"open\" 5-evidence/papers.csv")):
+    for free in (dict(command="python \"kit/scripts/gate.py\" . --stage 5"), dict(command="git status"), dict(command="ls 7-paper"), dict(command="cat logs/stages.json"), dict(command="grep \"open\" 5-evidence/papers.csv")):
         assert hook("Bash", **free) == "", free
     assert gate.close(r, 5) == [] and gate.state(r)[6] == gate.state(r)[7] == "open"; caught.append("a paper left closed on evidence that changed")
     assert guard_hook.judge({"tool_name": "Write", "tool_input": {"file_path": os.path.join(tmp.name, "other.txt")}, "cwd": tmp.name}) is None

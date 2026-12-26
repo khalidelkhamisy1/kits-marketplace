@@ -32,7 +32,17 @@ def load_terms(*files):
     return terms
 
 
+# Kits for one field, by name. Only these words, these sample texts and non-Latin letters are let through, only there.
+# Every other private term, machine path and e-mail address is still a leak.
+FIELD_KITS = {"scientific-research-kit": {
+    "terms": {"anthropic", "dose", "europe pmc", "pharmacolog", "pmcid", "pmid", "receptor"},
+    "texts": ["you@example.com", "C:\\Users\\<you>", "ncbi.nlm.nih.gov/home/about"],
+    "kinds": {"script"}}}
+
+
 def check(kit, terms):
+    field = FIELD_KITS.get(Path(kit).resolve().name, {})
+    terms = [t for t in terms if t.lower() not in field.get("terms", ())]
     term_re = re.compile("|".join(re.escape(t) for t in terms), re.I) if terms else None
     found = []
     # Third-party files copied unchanged, listed by hash in a MANIFEST.json: their author's product names are not our leak.
@@ -45,8 +55,10 @@ def check(kit, terms):
         if not p.is_file() or p.suffix.lower() not in TEXT:
             continue
         for n, line in enumerate(p.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+            for sample in field.get("texts", ()):
+                line = line.replace(sample, "")
             hits = [("term", term_re.search(line))] if term_re and p not in vendored else []
-            hits += [(k, rx.search(line)) for k, rx in PATTERNS.items()]
+            hits += [(k, rx.search(line)) for k, rx in PATTERNS.items() if k not in field.get("kinds", ())]
             for kind, m in hits:
                 if m:
                     found.append(f"{p.relative_to(kit).as_posix()}:{n}: [{kind}] {m.group(0)!r} in: {line.strip()[:100]}")
@@ -66,7 +78,11 @@ def selftest():
         (k / "vendor" / "ours.md").write_text("Acme Corp\n", encoding="utf-8")
         (k / "vendor" / "a.md").write_text("Acme Corp\nD:\\work\\x\n", encoding="utf-8")
         extra = [f for f in check(k, ["acme corp"]) if f not in out]
-        ok = [f.split(": ")[0] for f in extra] == ["vendor/a.md:2", "vendor/ours.md:1"] and "[path]" in extra[0] and kinds == ["email", "path", "script", "term"] and all(f.startswith("bad.md") for f in out)
+        f = k / "scientific-research-kit"
+        f.mkdir()
+        (f / "a.md").write_text("Dose, \u062f\u0648\u0627\u0621, you@example.com\nAcme Corp\nD:\\work\\x\nMail a@b.com\n", encoding="utf-8")
+        ours = [x.split(": ")[0] + re.search(r"\[\w+\]", x).group(0) for x in check(f, ["acme corp", "dose"])]
+        ok = ours == ["a.md:2[term]", "a.md:3[path]", "a.md:4[email]"] and [f.split(": ")[0] for f in extra] == ["vendor/a.md:2", "vendor/ours.md:1"] and "[path]" in extra[0] and kinds == ["email", "path", "script", "term"] and all(f.startswith("bad.md") for f in out)
     print("agnostic_check selftest " + ("ok" if ok else f"FAIL {out}"))
     return 0 if ok else 1
 
