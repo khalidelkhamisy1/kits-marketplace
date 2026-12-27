@@ -24,10 +24,11 @@ Light: failing test that shows the fault, smallest fix in the rule's one home (s
 | Stage | The user types | Add |
 |---|---|---|
 | Interview | `/vibe-coding-kit:grill-with-docs` | Ask who may read, change and delete each kind of record; which secrets and paid services; where it runs. Fill the access matrix and risk register |
+| System | nothing, you start it | New app, or a change adds an outside service, a new group of users or a new type of data: `vibe-coding-kit:system-design`. It points at the matrix and the register and asks only what they do not answer |
 | Back end | nothing, you start it | App stores data: `vibe-coding-kit:backend-map` before the spec, and again when a change adds a kind of record, a rule, a write or a table change |
-| Spec | `/vibe-coding-kit:to-spec` | Under Further Notes link the risk register, under Implementation Decisions the back-end map; its tests go under Testing Decisions. Under Testing Decisions list the refusals to test with two users |
+| Spec | `/vibe-coding-kit:to-spec` | Under Further Notes link the risk register, under Implementation Decisions the system map and the back-end map; their tests go under Testing Decisions. Under Testing Decisions list the refusals to test with two users |
 | Tickets | `/vibe-coding-kit:to-tickets` | On each ticket the three lines below, then run `ticket_check.py`; fix until it passes |
-| Build | `/vibe-coding-kit:implement <ticket>` | One ticket, one fresh session. A new package is named to the user first. The scan gate runs on commit |
+| Build | `/vibe-coding-kit:implement <ticket>` | One ticket, one fresh session. A new package is named to the user first. The scan gate runs on commit. Before a fourth piece of the same shape: `vibe-coding-kit:code-generator` |
 | Review | runs inside the build | Then use `vibe-coding-kit:security-axis` when the ticket has a security condition or a new package |
 | On screen | the user does it | Read them the ticket's owner check and wait for what they saw |
 | Deliver | ask for `vibe-coding-kit:pr`, then `vibe-coding-kit:ship-gate` | |

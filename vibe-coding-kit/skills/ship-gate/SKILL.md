@@ -24,6 +24,7 @@ Run each line, keep its output, and mark it **ran and passed**, **failed** or **
 | 10 | Audit | first release, or a change to access, money or secrets: `security-audit-kit:security-audit` |
 | 11 | Security review | every finding of `security-axis` in this version is answered |
 | 12 | Back-end map, when data is stored | this kit's `map_check.py <map> --final`: every rule and action built, none only planned |
+| 13 | System map | this kit's `system_check.py <map> --final`: every decision answered, no guess left. Then show the backup, the alert and the spending limit working: a copy from the last run, a test alert that arrived, the limit on the provider's screen. An app that skipped the page: does not apply, with the line from the rules file |
 
 A line that truly does not apply (no stored data, so nothing to restore) is written as "does not apply" with the reason,
 and the user agrees to it.

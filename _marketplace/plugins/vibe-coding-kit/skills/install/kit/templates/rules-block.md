@@ -7,6 +7,10 @@
 - Call these skills by full name, `vibe-coding-kit:<skill>`.
 - Interview and spec: cover who may see what (`{{ACCESS_MATRIX_PATH}}`), secrets, money, where it runs. Security tests go
   under Testing Decisions.
+- Whole app: `{{SYSTEM_MAP_PATH}}` holds the decisions for the app as a whole. A new app, outside service, group of users or type
+  of data starts with `vibe-coding-kit:system-design`; check it with `python {{SCRIPTS_DIR}}/system_check.py {{SYSTEM_MAP_PATH}}`.
+  No page when this file says `System map: skipped, because ...`. Add no cache, queue, second server or similar part without its row there.
+- A fourth piece of code with the same shape: `vibe-coding-kit:code-generator` first. Generated files are never edited by hand.
 - Data: `{{BACKEND_MAP_PATH}}` names the one home of each rule. Read it before writing a rule or a write; a new kind of
   record, rule, write or table change starts with `vibe-coding-kit:backend-map`. Before the commit run
   `python {{SCRIPTS_DIR}}/map_check.py {{BACKEND_MAP_PATH}}`.

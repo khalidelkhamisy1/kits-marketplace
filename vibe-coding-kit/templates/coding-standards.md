@@ -37,5 +37,12 @@ Search the whole repository, not only the diff: a second copy of an old rule is 
 24. A list that can grow has a limit and a fixed order, and does not run one query per row.
 25. A new kind of record, rule or write is in the map, with its test.
 
+## Whole app
+26. A part beyond one app and one database (cache, queue, second server, live copy) has a row in `{{SYSTEM_MAP_PATH}}`.
+27. A sign-in or access check that breaks refuses. It never lets the request through.
+28. A call to an outside service has a time limit and a limited number of repeats.
+29. Code and tests that try things out never use the database or keys of the real app.
+30. A generated file is changed through its pattern or table, and a test compares it with a fresh run.
+
 ## This project
 <!-- TEMPLATE: add rules that surprised someone here. Delete the ones a tool already enforces. -->

@@ -25,6 +25,8 @@ Look first: existing rules file, tests, hooks, issue tracker, installed skills. 
    interview covers data, secrets and money; do not ask twice. Access matrix path -> `{{ACCESS_MATRIX_PATH}}`.
    **Data:** does the app store any, and in which database? Back-end map path -> `{{BACKEND_MAP_PATH}}` (default
    `docs/backend-map.md`).
+   **Whole app:** system map path -> `{{SYSTEM_MAP_PATH}}` (default `docs/system-map.md`). Do not ask its questions here;
+   `system-design` asks them after the project interview.
 7. **Name clashes:** list installed skills with the same names as the vendored ones (`code-review`, `grilling`, `tdd` and
    others, at user and project level). The user decides which stay.
 8. **Tools present:** `git --version`, `python --version`, `bash --version` (Git Bash on Windows; two skills ship bash
@@ -48,15 +50,16 @@ Stop for an explicit yes.
 
 ## Phase 3 - Build
 1. Install the missing kits the user approved, each through its own `START-HERE.md`.
-2. Skills: installed as a plugin (the normal way), all 31 are already there under `vibe-coding-kit:<skill>`. An AI tool
+2. Skills: installed as a plugin (the normal way), all 33 are already there under `vibe-coding-kit:<skill>`. An AI tool
    without plugins: copy each folder of `vendor/skills/engineering`, `vendor/skills/productivity` and `skills/` into the
-   project's skills folder. Copied skills have no prefix, so remove `vibe-coding-kit:` in the copies of our four skills
+   project's skills folder. Copied skills have no prefix, so remove `vibe-coding-kit:` in the copies of our six skills
    and in the rules block, never in the vendored ones, and tell the user to type the names without it.
-3. Copy the four scripts to `{{SCRIPTS_DIR}}` and run each with `--selftest`; show the output. Run `vendor_check.py`
+3. Copy the five scripts to `{{SCRIPTS_DIR}}` and run each with `--selftest`; show the output. Run `vendor_check.py`
    against this kit's `vendor/`.
 4. Add `templates/rules-block.md`, filled, to `{{RULES_FILE}}`. Save `templates/coding-standards.md` as
    `CODING_STANDARDS.md` in the project root, or merge it into the existing one.
-   Skills copied by hand: also copy `templates/backend-map.md` to `{{SCRIPTS_DIR}}`. The map itself is written later, by `backend-map`. No stored data: leave out the Back end rules, the data line of the
+   Skills copied by hand: also copy `templates/system-map.md` and `templates/backend-map.md` to `{{SCRIPTS_DIR}}`. The maps
+   themselves are written later, by `system-design` and `backend-map`. No stored data: leave out the Back end rules, the data line of the
    rules block and `map_check.py`.
 5. Add the guard to the **project's** `.claude/settings.json`, next to existing hooks:
    ```json
@@ -74,8 +77,9 @@ Show the output of each line, in a throwaway copy or branch:
 - The guard still blocks when it breaks: point the hook at a copy with a planted error, try a harmless command, restore.
 - `ticket_check.py` refuses a ticket with no security line and accepts a complete one.
 - `map_check.py` refuses a map that names a function that does not exist, and an empty map (when data is stored).
+- `system_check.py` refuses the empty template, and with `--final` a page with an answer still marked `(guess)`.
 - The scan gate blocks a planted mistake on a commit, also from a second work folder made with `git worktree add`.
-- Three skills open by full name: one vendored, `backend-map`, and `ask-matt` typed by the user.
+- Three skills open by full name: one vendored, `system-design`, and `ask-matt` typed by the user.
 - Take one small ticket through the light lane with the user, up to their check on screen.
 
 Finish with: what is installed, what did not run and why, and the first thing to type.

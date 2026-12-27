@@ -9,11 +9,12 @@ They live in the project's rules file and standards file, which the skills alrea
 | Where am I? | you type it | `ask-matt` | |
 | Set up once | you type it | `setup-matt-pocock-skills` | |
 | Interview | you type it | `grill-with-docs` | who may see what, secrets, money, where it runs |
+| System | the agent, once per app and when it gains an outside service, user group or type of data | `system-design` | the decisions nobody mentioned, and the parts not to add yet |
 | Back end | the agent, when data is stored | `backend-map` | one home per rule, what the database refuses, sent twice, two at once |
 | Very large project | you type it | `wayfinder` | |
-| Spec | you type it | `to-spec` | link to the risk register and the back-end map; security tests under Testing Decisions |
+| Spec | you type it | `to-spec` | link to the risk register, the system map and the back-end map; security tests under Testing Decisions |
 | Tickets | you type it | `to-tickets` | `Security:` and `Owner check:` lines, then `ticket_check.py` |
-| Build | you type it | `implement`, or `implement-spec` for all tickets | scan gate on every commit, `map_check.py` when data is stored |
+| Build | you type it | `implement`, or `implement-spec` for all tickets | scan gate on every commit, `map_check.py` when data is stored; `code-generator` before a fourth copy |
 | Review | runs in the build | `code-review` | `security-axis`, a third report |
 | You try it | you | | the ticket's owner check, on screen |
 | Deliver | you ask | `pr`, then `ship-gate` | |
@@ -62,6 +63,15 @@ In doubt, full. The commit gate runs in both.
     rule writes it again, and the copies drift apart. The reviewer gets the map, because a diff does not show the old copy.
 18. **The database refuses what it can, and a write carries its own condition.** *Why:* checks in the code are skipped by
     the next script, and two people at once both pass a check that was made before the write.
+19. **The agent names what a request leaves out, and marks its own guess as a guess.** *Why:* the user cannot ask about what
+    they do not know exists, and a gap that was filled silently looks like a decision.
+20. **Start with one app and one database. A cache, a queue or a second server needs a written signal.** *Why:* each part
+    brings a new way to fail and a bill, and the person who has to live with it may not be able to repair it.
+21. **Pieces that look alike become one shared piece with a table; generated files come last.** *Why:* what has no copies
+    cannot drift.
+
+`system-design` and `code-generator` rest on published incidents, studies and engineering judgement. We found no study that
+shows such a step prevents failures, and they have not been tried on a real project yet: tell us what they missed.
 
 ## Known friction
 - `implement-spec` tells an agent to reset its work folder onto the integration branch. The guard blocks a hard reset.

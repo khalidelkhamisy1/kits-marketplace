@@ -291,7 +291,9 @@
       "to-questionnaire": "vendor/skills/productivity/to-questionnaire",
       "wait-what": "vendor/skills/productivity/wait-what",
       "writing-for-agents": "vendor/skills/productivity/writing-for-agents",
+      "system-design": "skills/system-design",
       "backend-map": "skills/backend-map",
+      "code-generator": "skills/code-generator",
       "secure-flow": "skills/secure-flow",
       "security-axis": "skills/security-axis",
       "ship-gate": "skills/ship-gate"
@@ -301,6 +303,11 @@
         "script": "scripts/ticket_check.py",
         "args": "<ticket file or folder>",
         "desc": "Refuse a ticket with no success condition, no security line or no check the owner can do on screen."
+      },
+      "system-check": {
+        "script": "scripts/system_check.py",
+        "args": "<system map file>",
+        "desc": "Refuse a system map with a missing or empty decision, or a part added without a reason."
       },
       "map-check": {
         "script": "scripts/map_check.py",
