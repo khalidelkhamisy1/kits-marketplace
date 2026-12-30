@@ -1,6 +1,6 @@
 {
   "name": "vibe-coding-kit",
-  "version": "1.0.14",
+  "version": "1.0.15",
   "description": "Build an app with an AI agent the healthy way: interview, spec, small tickets, tests, review, a check you do on screen, the decisions nobody thought to mention, a tidy back end, and security in every step. The 27 engineering skills are Matt Pocock's (MIT, https://github.com/mattpocock/skills), copied unchanged; we add the system map, the back-end map, advice on repeated code, the security steps and the guards. Made and Developed by Dr. Refaat and Dr. Khaled.",
   "author": {
     "name": "Dr. Refaat and Dr. Khaled"

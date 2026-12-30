@@ -1,14 +1,14 @@
 ﻿param(
-    [ValidateSet("claude", "codex")][string]$Tool = "claude",
+    [ValidateSet("claude", "codex", "antigravity")][string]$Tool = "claude",
     [switch]$Uninstall,
     [string]$Target = "",
     [switch]$NoPause
 )
-# Kits plugins installer for Claude Code and Codex. Made and Developed by Dr. Refaat and Dr. Khaled.
-# Double-click install.bat (Claude Code) or install-codex.bat (Codex), or run:
-#   powershell -ExecutionPolicy Bypass -File install.ps1 [-Tool claude|codex] [-Uninstall]
+# Kits plugins installer for Claude Code, Codex and Antigravity. Made and Developed by Dr. Refaat and Dr. Khaled.
+# Double-click install.bat (Claude Code), install-codex.bat (Codex) or install-antigravity.bat (Antigravity), or run:
+#   powershell -ExecutionPolicy Bypass -File install.ps1 [-Tool claude|codex|antigravity] [-Uninstall]
 # Copies the plugins to a fixed folder on this computer and adds them to the chosen tool through its own
-# command line. Nothing is downloaded except Claude Code's CLI through npx, and only when it is not installed.
+# command line. Antigravity has no such step: it loads every plugin in its own plugins folder. Nothing is downloaded except Claude Code's CLI through npx, and only when it is not installed.
 $ErrorActionPreference = "Stop"
 try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch {}
 $Market = "kits"
@@ -28,6 +28,75 @@ function Say([string]$ar, [string]$en, [string]$color = "Gray") {
 function Stop-Here([int]$code) {
     if (-not $NoPause) { Write-Host ""; Read-Host "Enter = close / اضغط Enter للإغلاق" | Out-Null }
     exit $code
+}
+
+# Antigravity: one folder per kit in its plugins folder. Only folders whose mark holds
+# their own name are replaced or removed: a renamed copy or a link is the user's.
+if ($Tool -eq "antigravity") {
+  try {
+    $Source = Join-Path $PSScriptRoot "antigravity"
+    $Mark = ".kits-marketplace"
+    $config = Join-Path $env:USERPROFILE ".gemini\config"
+    if (-not $PSBoundParameters.ContainsKey("Target")) {
+        $Target = Join-Path $config "plugins"
+        if (-not $Uninstall -and -not (Test-Path -LiteralPath $config)) {
+            Say "Antigravity مش متسطّب على الجهاز ده، أو لسه ما اتفتحش ولا مرة." `
+                "Antigravity is not installed on this computer, or was never opened." "Yellow"
+            Say "سطّبه من هنا وافتحه مرة: https://antigravity.google ثم شغّل install-antigravity.bat تاني." `
+                "Install it from https://antigravity.google, open it once, then run install-antigravity.bat again." "Yellow"
+            Stop-Here 1
+        }
+    }
+    if (-not $Uninstall -and -not (Test-Path -LiteralPath $Source)) {
+        Say "الملفات ناقصة: فك الضغط عن الـ zip كله الأول، وبعدين شغّل الملف من جوه الفولدر." `
+            "Files missing: extract the whole zip first, then run the installer from inside the folder." "Red"
+        Stop-Here 1
+    }
+    $old = @()
+    if (Test-Path -LiteralPath $Target) {
+        $old = @(Get-ChildItem -LiteralPath $Target -Directory | Where-Object {
+            $m = Join-Path $_.FullName $Mark
+            -not ($_.Attributes -band [IO.FileAttributes]::ReparsePoint) -and (Test-Path -LiteralPath $m) -and
+                "$(Get-Content -LiteralPath $m -Raw)".Trim() -eq $_.Name })
+    }
+    foreach ($d in $old) {
+        # The mark goes last, so a removal that stops halfway can be run again.
+        Get-ChildItem -LiteralPath $d.FullName -Force | Where-Object { $_.Name -ne $Mark } |
+            ForEach-Object { Remove-Item -LiteralPath $_.FullName -Recurse -Force }
+        Remove-Item -LiteralPath $d.FullName -Recurse -Force
+    }
+    if ($Uninstall) {
+        Say "اتشال $($old.Count) plugin. اقفل Antigravity وافتحه تاني." "Removed $($old.Count) plugins. Close Antigravity and open it again." "Green"
+        Stop-Here 0
+    }
+    New-Item -ItemType Directory -Force -Path $Target | Out-Null
+    $kits = @(Get-ChildItem -LiteralPath $Source -Directory)
+    $kept = @()
+    foreach ($k in $kits) {
+        $dest = Join-Path $Target $k.Name
+        if (Test-Path -LiteralPath $dest) { $kept += $k.Name; continue }
+        Write-Host "  - $($k.Name)"
+        New-Item -ItemType Directory -Path $dest | Out-Null
+        Copy-Item -LiteralPath (Join-Path $k.FullName $Mark) -Destination $dest
+        Get-ChildItem -LiteralPath $k.FullName -Force | Where-Object { $_.Name -ne $Mark } |
+            ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $dest -Recurse }
+    }
+    Write-Host ""
+    Say "اتسطّب $($kits.Count - $kept.Count) من $($kits.Count) plugin في Antigravity." `
+        "Installed $($kits.Count - $kept.Count) of $($kits.Count) plugins in Antigravity." "Green"
+    if ($kept.Count -gt 0) {
+        Say "عندك plugin تاني بنفس الاسم، فما لمستوش: $($kept -join ', ')" `
+            "You have another plugin with the same name, left alone: $($kept -join ', ')" "Yellow"
+    }
+    Say "اقفل Antigravity وافتحه تاني، وقول مثلاً: سطّبلي الـ harness kit في المشروع ده" `
+        "Close Antigravity, open it again and say, for example: set up the harness kit in this project" "Green"
+    Say "عشان تشيلهم: uninstall-antigravity.bat" "To remove them: uninstall-antigravity.bat" "Gray"
+    if ($kept.Count -gt 0) { Stop-Here 1 } else { Stop-Here 0 }
+  } catch {
+    Say "وقف في النص: $($_.Exception.Message)" "It stopped halfway: $($_.Exception.Message)" "Red"
+    Say "اقفل Antigravity وشغّل نفس الملف تاني." "Close Antigravity and run the same file again." "Yellow"
+    Stop-Here 1
+  }
 }
 
 # The tool's command line: Claude Code (installed, else a temporary copy through npx) or Codex (installed).
@@ -57,6 +126,10 @@ if (-not (Test-Path (Join-Path $Source ".claude-plugin\marketplace.json"))) {
 }
 $Plugins = (Get-Content (Join-Path $Source ".claude-plugin\marketplace.json") -Raw -Encoding UTF8 | ConvertFrom-Json).plugins |
     ForEach-Object { $_.name }
+# A kit without a Codex manifest is built on Claude Code hooks.
+if ($Tool -eq "codex") {
+    $Plugins = @($Plugins | Where-Object { Test-Path -LiteralPath (Join-Path $Source "plugins\$_\.codex-plugin") })
+}
 
 if ($null -eq $Runner) {
     Say "$Name مش متسطّب على الجهاز ده." "$Name is not installed on this computer." "Yellow"

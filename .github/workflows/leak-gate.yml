@@ -19,3 +19,5 @@ jobs:
         run: python _tools/leak_gate.py --all
       - name: Plugin builder selftest
         run: python _tools/build_plugins.py --selftest
+      - name: Antigravity converter and installer selftests
+        run: python _tools/build_antigravity.py --selftest && python _tools/build_installer.py --selftest
