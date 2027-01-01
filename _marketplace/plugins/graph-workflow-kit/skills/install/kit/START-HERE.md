@@ -32,7 +32,8 @@ Stop. Build only after an explicit yes.
 ## Phase 3 - Build
 - Copy `scripts/workflow_guard.py` into the project's hook folder; set `BANNED_MODELS` and `REQUIRE_MODEL`
   at its top; run `python workflow_guard.py --selftest` and show the output.
-- Merge `settings-snippet.json` into `.claude/settings.json` (keep existing hooks; add `Workflow` to an existing guard matcher).
+- Merge `settings-snippet.json` into `.claude/settings.json` (keep existing hooks and add this one beside them; it must fire on `Agent|Task|Workflow`).
+  Keep `Agent` out of `permissions.ask`: there it refuses every follow-up message to a finished agent; the guard hook asks on a new one.
 - Copy the chosen templates into `.claude/workflows/`, fill every `{{...}}`, give each `agent()` its model.
 - For each workflow: `node scripts/check_workflow.js .claude/workflows/<name>.js '<args json>'` must print `ok`.
 - Add a short section (at most 6 lines) to the rules file: which workflow runs when, and the announce rule.

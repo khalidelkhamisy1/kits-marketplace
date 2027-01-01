@@ -81,6 +81,11 @@ finding to anchor it is written as asked and recorded in the ledger as unanchore
 Before a fix round, **snapshot the draft** to `draft.previous.md` so the reviewer can compare
 versions. Do not edit that snapshot afterwards.
 
+**Send a fix round to the writer you already launched** (`SendMessage` with its agent id): it still
+holds the notes and the draft, so it costs less than a new one. Launch a new writer only when the
+first cannot be reached, for example in a later session, and tell the author why if the message was
+refused. The reviewer is launched new each round, so it reads the draft cold.
+
 ## Step 2 — the scripts
 
 You run these; the writer cannot. Both live in the plugin:

@@ -1,6 +1,6 @@
 {
   "name": "security-audit-kit",
-  "version": "1.0.15",
+  "version": "1.0.16",
   "description": "Security while an AI agent builds the app, then an audit before delivery: questions before code, a scan gate on every commit, a read-only reviewer, a check of the installed build. The audit is the open-source `security-audit` skill (MIT). Made and Developed by Dr. Refaat and Dr. Khaled.",
   "author": {
     "name": "Dr. Refaat and Dr. Khaled"

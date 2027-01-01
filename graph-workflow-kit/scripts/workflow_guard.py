@@ -4,7 +4,7 @@
 - Workflow call: read the script (inline, scriptPath, or .claude/workflows/<name>.js). Deny if any agent()
   call has no literal `model:` option (it would inherit the session model) or names a banned model.
   Otherwise ask the owner, with a tally of models per call site.
-A crash never blocks (exit 0, no decision). Stdlib only.
+A crash asks the owner: this hook is the only approval on a new agent. Stdlib only.
 Usage: python workflow_guard.py < event.json   |   python workflow_guard.py --selftest
 """
 import json, os, re, sys
@@ -106,5 +106,6 @@ if __name__ == "__main__":
         sys.stdout.reconfigure(encoding="utf-8")
         sys.exit(main())
     except Exception as e:
-        print(f"workflow_guard error (no decision): {e!r}", file=sys.stderr)
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "ask",
+                                                 "permissionDecisionReason": f"workflow_guard error: {e!r}"}}))
         sys.exit(0)

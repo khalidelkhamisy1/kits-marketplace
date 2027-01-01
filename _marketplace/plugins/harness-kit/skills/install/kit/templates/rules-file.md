@@ -5,7 +5,7 @@
 > <!-- TEMPLATE: user's own numbers, e.g. "Max 2 sub-agents per day; prefer reading one file over searching the tree; deadline 2026-12-01." -->
 
 > **RULE 1 — AGENTS:** {{AGENT_RULE}}
-> <!-- TEMPLATE: the user's Phase-1 choice verbatim, plus who picks the agent and that the agent is named before use. Add the mechanical gate line, e.g. "Gate: .claude/settings.json permissions.ask = Agent". -->
+> <!-- TEMPLATE: the user's Phase-1 choice verbatim, plus who picks the agent and that the agent is named before use. Add the mechanical gate line, e.g. "Gate: PreToolUse hook on Agent asks; a change to finished work goes back to the same agent". -->
 
 ## Session start (every new session, before any work)
 - `harness/session_start.py` injects a brief (agents, current step, gated files + gate on changed ones, smallest sources, git changes).
